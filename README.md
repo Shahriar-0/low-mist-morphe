@@ -1,42 +1,20 @@
-# 👋🧩 Morphe Patches template
+# Low Mist Patches
 
-Template repository for Morphe Patches.
+A collection of custom patches for Android applications, built for use with Morphe.
 
 ## ❓ About
 
-Patches for apps I like.
+Custom patches for multiple Android applications.
 
-<!-- TODO: Update this about section with a brief introduction/summary about this repo and what it offers. -->
 
 ### How to use these patches
 
-Click here to add these patches to Morphe: https://morphe.software/add-source?github=Shahriar-0/Telegram-X-Morphe
-
-## Monet theme
-
-Select **Monet accent theme** when patching Telegram X `0.29.1.1817-universal`.
-On Android 12 or later, open **Settings → Themes → Color Theme → Monet**.
-The full theme follows Android’s selected wallpaper palette, including accents,
-page and toolbar surfaces, text, and chat bubbles. Telegram X’s day/night setting
-chooses the light or dark palette. Choosing another color theme turns Monet off.
-Chat wallpaper and semantic warning, success, verification, and identity colors remain native.
-
-The patch is selected by default in Morphe. Monet becomes active only after you
-choose it in Telegram X. Android versions before 12 retain the stock theme list.
-
-To check the bytecode hooks against an original APK:
-
-```sh
-ANDROID_HOME="$HOME/Android/Sdk" ./gradlew :patches:validateMonet -PmonetApk=/absolute/path/to/Telegram-X.apk
-```
-
-This check applies the bundle and compiles/verifies its DEX files. Verify the
-appearance, selection persistence, and wallpaper updates on a phone as well.
+Click here to add these patches to Morphe: https://morphe.software/add-source?github=Shahriar-0/low-mist-morphe
 
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.1.2](https://github.com/Shahriar-0/Telegram-X-Morphe/releases/tag/v1.1.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;2 patches total
+> **[v1.1.2](https://github.com/Shahriar-0/low-mist-morphe/releases/tag/v1.1.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;2 patches total
 <details open>
 <summary>📦 Telegram X&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -66,4 +44,4 @@ See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation
 
 ## 📜 License
 
-UserXYZ Patches are licensed under the [GNU General Public License v3.0](LICENSE)
+Low Mist Patches are licensed under the [GNU General Public License v3.0](LICENSE)

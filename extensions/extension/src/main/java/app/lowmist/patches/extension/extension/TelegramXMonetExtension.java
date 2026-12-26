@@ -1,4 +1,4 @@
-package app.template.extension.extension;
+package app.lowmist.patches.extension.extension;
 
 import android.annotation.SuppressLint;
 import android.content.BroadcastReceiver;
