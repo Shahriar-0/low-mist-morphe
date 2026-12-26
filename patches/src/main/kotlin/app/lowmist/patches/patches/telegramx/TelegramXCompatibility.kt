@@ -1,4 +1,4 @@
-package app.template.patches.telegramx
+package app.lowmist.patches.patches.telegramx
 
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
