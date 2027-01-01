@@ -14,9 +14,9 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.2.0-dev.1](https://github.com/Shahriar-0/low-mist-morphe/releases/tag/v1.2.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;11 patches total
+> **[v1.2.0-dev.2](https://github.com/Shahriar-0/low-mist-morphe/releases/tag/v1.2.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;21 patches total
 <details open>
-<summary>📦 Telegram X&nbsp;&nbsp;•&nbsp;&nbsp;11 patches</summary>
+<summary>📦 Telegram X&nbsp;&nbsp;•&nbsp;&nbsp;21 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -26,15 +26,25 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
+| [Ask before sending](#ask-before-sending) | Adds options to ask before a sticker, GIF, voice message or video message is sent. |  |
 | [Custom channel names](#custom-channel-names) | Adds an option to the menu of channels and groups to give them another name that only you see. |  |
+| [Disable haptic feedback](#disable-haptic-feedback) | Adds an option to not vibrate when something is tapped or held. |  |
 | [Disable update checks](#disable-update-checks) | Stops Telegram X from offering updates, which cannot be installed over a patched app. |  |
-| [Ghost mode](#ghost-mode) | Adds options to hide read receipts, typing and being online. |  |
+| [Ghost mode](#ghost-mode) | Adds options to hide read receipts, typing, being online, screenshots and the links you type. |  |
+| [Hide archive](#hide-archive) | Adds an option to remove the archive from the chat list, so it is not opened by accident. |  |
 | [Hide birthday suggestion](#hide-birthday-suggestion) | Stops Telegram X from asking for a birthday. |  |
+| [Hide people and messages](#hide-people-and-messages) | Hides the people you block, and adds options to hide other people without blocking them, and messages with words that you choose. |  |
+| [Hide phone number](#hide-phone-number) | Adds an option to cover your own phone number in the menu, the settings and your profile. |  |
 | [Hide pinned messages](#hide-pinned-messages) | Adds an option to hide the pinned messages of every chat until they are opened from the chat menu. |  |
+| [Hide similar channels and bots](#hide-similar-channels-and-bots) | Adds an option to hide the similar channels and bots in profiles. |  |
+| [Ignore mentions in muted chats](#ignore-mentions-in-muted-chats) | Adds an option to get no notification for mentions, replies and pinned messages in chats you muted. |  |
 | [Keep deleted messages](#keep-deleted-messages) | Adds an option to keep showing messages after the sender deletes them. |  |
+| [Message times with seconds](#message-times-with-seconds) | Adds an option to show the seconds in the time of messages. |  |
 | [Monet accent theme](#monet-accent-theme) | Adds an option to use the wallpaper colors of Android for the themes of Telegram X. Needs Android 12 or later. |  |
+| [My messages](#my-messages) | Adds "My messages" to the menu of a group, which shows only the messages you sent. |  |
 | [Reliable file saving](#reliable-file-saving) | Fixes saving music and other files, which sometimes does nothing and shows no error. |  |
 | [Remove Telegram X sponsored messages](#remove-telegram-x-sponsored-messages) | Removes sponsored messages, search results and video ads, and the channel a proxy adds to the chat list. |  |
+| [Remove link tracking](#remove-link-tracking) | Removes tracking from links that are opened, copied or shared. |  |
 | [Reveal spoilers](#reveal-spoilers) | Adds an option to always show text and media that is hidden as a spoiler. |  |
 | [Unlock restricted content](#unlock-restricted-content) | Allows saving, copying, forwarding and taking screenshots in channels and groups that restrict it. |  |
 

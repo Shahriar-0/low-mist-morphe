@@ -1,3 +1,20 @@
+## [1.2.0-dev.2](https://github.com/Shahriar-0/low-mist-morphe/compare/v1.2.0-dev.1...v1.2.0-dev.2) (2027-01-01)
+
+### ✨ New Features
+
+* Add "My messages" to the menu of a group ([03b9b4a](https://github.com/Shahriar-0/low-mist-morphe/commit/03b9b4a6be770233057d7f61191d3ad748c7ff02))
+* Add an option to hide similar channels and bots ([08b58cb](https://github.com/Shahriar-0/low-mist-morphe/commit/08b58cb5ed094571eda455aca15c0093cd0f1741))
+* Add an option to hide the archive in the chat list ([650f37a](https://github.com/Shahriar-0/low-mist-morphe/commit/650f37a5d21446f3f10b2ca3659cf456729842ff))
+* Add an option to hide the own phone number ([817c4cc](https://github.com/Shahriar-0/low-mist-morphe/commit/817c4cc748ab1845f08791a986bda93b6db5aa33))
+* Add an option to ignore mentions in muted chats ([90a964a](https://github.com/Shahriar-0/low-mist-morphe/commit/90a964a6956e305d156135f9bb77336bbb741248))
+* Add an option to show seconds in message times ([88a42b4](https://github.com/Shahriar-0/low-mist-morphe/commit/88a42b4e4ce30784be22dda69538dd20b162cd49))
+* Add an option to turn off haptic feedback ([214dbfe](https://github.com/Shahriar-0/low-mist-morphe/commit/214dbfe0fa1cd82f4cfe1a896cd6a5325cb43c6d))
+* Add options to ask before sending ([e76f5e2](https://github.com/Shahriar-0/low-mist-morphe/commit/e76f5e27c4e380195966e3ca1e3cc66e416e02ca))
+* Export and import the settings ([498e084](https://github.com/Shahriar-0/low-mist-morphe/commit/498e0844a5005871b37b52346ddbee3953986964))
+* **Ghost mode:** Add options to hide the screenshot notice and link lookups ([2dacf99](https://github.com/Shahriar-0/low-mist-morphe/commit/2dacf992be9197b57b3355796b63ab1f36ecc022))
+* Hide blocked people, other people, and messages with certain words ([25325a8](https://github.com/Shahriar-0/low-mist-morphe/commit/25325a8ecd08e47004de58c262e59b80458efafc))
+* Remove tracking from links ([b0f9bd0](https://github.com/Shahriar-0/low-mist-morphe/commit/b0f9bd06a3621fd97b693970ddfad747863af603))
+
 ## [1.2.0-dev.1](https://github.com/Shahriar-0/low-mist-morphe/compare/v1.1.3...v1.2.0-dev.1) (2027-01-01)
 
 ### 🐛 Bug Fixes
