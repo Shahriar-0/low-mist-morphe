@@ -1,6 +1,8 @@
 package app.lowmist.extension.telegramx.settings;
 
+import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
@@ -35,6 +37,9 @@ import app.morphe.extension.shared.ui.Dim;
  */
 @SuppressWarnings("deprecation") // The newer version of this class is not part of Android.
 public final class LowMistSettingsFragment extends PreferenceFragment {
+
+    private static final int REQUEST_EXPORT = 1;
+    private static final int REQUEST_IMPORT = 2;
 
     /**
      * Category with its settings, in the order they are shown.
@@ -102,6 +107,8 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
 
                 if (category.getPreferenceCount() == 0) screen.removePreference(category);
             }
+
+            addBackupCategory(context, screen);
 
             Utils.setPreferenceTitlesToMultiLine(screen);
             setPreferenceScreen(screen);
@@ -176,6 +183,80 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
                         (dialog, button) -> HiddenWords.set(input.getText().toString()))
                 .show();
     }
+
+    // region Export and import
+
+    private void addBackupCategory(Context context, PreferenceScreen screen) {
+        PreferenceCategory category = new PreferenceCategory(context);
+        category.setTitle(ResourceUtils.getString("lowmist_category_backup"));
+        screen.addPreference(category);
+
+        category.addPreference(createButton(context, "lowmist_export", () -> openFilePicker(
+                new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                        .setType(SettingsFile.MIME_TYPE)
+                        .putExtra(Intent.EXTRA_TITLE, SettingsFile.DEFAULT_NAME),
+                REQUEST_EXPORT
+        )));
+        category.addPreference(createButton(context, "lowmist_import", () -> openFilePicker(
+                // Not every file manager knows the type of a JSON file.
+                new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"),
+                REQUEST_IMPORT
+        )));
+    }
+
+    private static Preference createButton(Context context, String name, Runnable action) {
+        Preference preference = new Preference(context);
+        preference.setPersistent(false);
+        preference.setTitle(ResourceUtils.getString(name + "_title"));
+        preference.setSummary(ResourceUtils.getString(name + "_summary"));
+        setOnClick(preference, action);
+        return preference;
+    }
+
+    private void openFilePicker(Intent intent, int requestCode) {
+        try {
+            startActivityForResult(intent.addCategory(Intent.CATEGORY_OPENABLE), requestCode);
+        } catch (ActivityNotFoundException ex) {
+            Utils.showToastLong(ResourceUtils.getString("lowmist_no_file_picker"));
+        }
+    }
+
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        if (resultCode != Activity.RESULT_OK || data == null || data.getData() == null) return;
+
+        try {
+            if (requestCode == REQUEST_EXPORT) {
+                SettingsFile.export(getActivity(), data.getData());
+                Utils.showToastLong(ResourceUtils.getString("lowmist_export_done"));
+            } else if (requestCode == REQUEST_IMPORT) {
+                if (SettingsFile.importFrom(getActivity(), data.getData())) {
+                    showImportedDialog();
+                } else {
+                    Utils.showToastLong(ResourceUtils.getString("lowmist_import_wrong_file"));
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printInfo(() -> "Export or import failure", ex);
+            Utils.showToastLong(ResourceUtils.getString("lowmist_file_failed"));
+        }
+    }
+
+    /**
+     * Names and hidden people are in memory, and changing them before the restart would replace what was imported.
+     */
+    private void showImportedDialog() {
+        new AlertDialog.Builder(getActivity())
+                .setMessage(ResourceUtils.getString("lowmist_import_done"))
+                .setCancelable(false)
+                .setPositiveButton(
+                        ResourceUtils.getString("lowmist_restart_now"),
+                        (dialog, button) -> Utils.restartApp(getActivity())
+                )
+                .show();
+    }
+
+    // endregion
 
     /**
      * Disables settings that do nothing because another setting is off.
