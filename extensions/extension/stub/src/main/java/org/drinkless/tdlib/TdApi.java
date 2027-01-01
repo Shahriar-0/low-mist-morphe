@@ -386,6 +386,17 @@ public class TdApi {
     public static class Contact extends Object {
     }
 
+    public static class Count extends Object {
+        public int count;
+
+        public Count() {
+        }
+
+        public Count(int count) {
+            this.count = count;
+        }
+    }
+
     public static class DeleteChat extends Function<Ok> {
         public long chatId;
 
@@ -632,6 +643,30 @@ public class TdApi {
         }
     }
 
+    public static class GetBotSimilarBotCount extends Function<Count> {
+        public long botUserId;
+        public boolean returnLocal;
+
+        public GetBotSimilarBotCount() {
+        }
+
+        public GetBotSimilarBotCount(long botUserId, boolean returnLocal) {
+            this.botUserId = botUserId;
+            this.returnLocal = returnLocal;
+        }
+    }
+
+    public static class GetBotSimilarBots extends Function<Users> {
+        public long botUserId;
+
+        public GetBotSimilarBots() {
+        }
+
+        public GetBotSimilarBots(long botUserId) {
+            this.botUserId = botUserId;
+        }
+    }
+
     public static class GetChatHistory extends Function<Messages> {
         public long chatId;
         public long fromMessageId;
@@ -648,6 +683,30 @@ public class TdApi {
             this.offset = offset;
             this.limit = limit;
             this.onlyLocal = onlyLocal;
+        }
+    }
+
+    public static class GetChatSimilarChatCount extends Function<Count> {
+        public long chatId;
+        public boolean returnLocal;
+
+        public GetChatSimilarChatCount() {
+        }
+
+        public GetChatSimilarChatCount(long chatId, boolean returnLocal) {
+            this.chatId = chatId;
+            this.returnLocal = returnLocal;
+        }
+    }
+
+    public static class GetChatSimilarChats extends Function<Chats> {
+        public long chatId;
+
+        public GetChatSimilarChats() {
+        }
+
+        public GetChatSimilarChats(long chatId) {
+            this.chatId = chatId;
         }
     }
 
@@ -2878,6 +2937,19 @@ public class TdApi {
             this.editableUsername = editableUsername;
             this.collectibleUsernames = collectibleUsernames;
             this.secondaryUsername = secondaryUsername;
+        }
+    }
+
+    public static class Users extends Object {
+        public int totalCount;
+        public long[] userIds;
+
+        public Users() {
+        }
+
+        public Users(int totalCount, long[] userIds) {
+            this.totalCount = totalCount;
+            this.userIds = userIds;
         }
     }
 
