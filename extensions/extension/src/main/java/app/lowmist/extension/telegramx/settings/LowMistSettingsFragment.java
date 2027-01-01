@@ -53,7 +53,8 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
                 Settings.HIDE_SPONSORED_MESSAGES,
                 Settings.HIDE_PROXY_SPONSOR,
                 Settings.KEEP_DELETED_MESSAGES,
-                Settings.REVEAL_SPOILERS
+                Settings.REVEAL_SPOILERS,
+                Settings.MESSAGE_SECONDS
         });
         categories.put("lowmist_category_hiding", new Setting<?>[]{
                 Settings.HIDE_BLOCKED_PEOPLE,

@@ -24,6 +24,7 @@ public final class Settings {
     public static final BooleanSetting HIDE_PINNED_MESSAGES = new BooleanSetting("lowmist_hide_pinned_messages", FALSE);
     public static final BooleanSetting KEEP_DELETED_MESSAGES = new BooleanSetting("lowmist_keep_deleted_messages", FALSE);
     public static final BooleanSetting REVEAL_SPOILERS = new BooleanSetting("lowmist_reveal_spoilers", FALSE, true);
+    public static final BooleanSetting MESSAGE_SECONDS = new BooleanSetting("lowmist_message_seconds", FALSE, true);
 
     // Hiding
     public static final BooleanSetting HIDE_BLOCKED_PEOPLE = new BooleanSetting("lowmist_hide_blocked_people", TRUE, true);
