@@ -42,6 +42,7 @@ public final class Settings {
     public static final BooleanSetting HIDE_SCREENSHOT_NOTICE = new BooleanSetting("lowmist_hide_screenshot_notice", FALSE);
     public static final BooleanSetting HIDE_LINK_LOOKUPS = new BooleanSetting("lowmist_hide_link_lookups", FALSE);
     public static final BooleanSetting REMOVE_LINK_TRACKING = new BooleanSetting("lowmist_remove_link_tracking", TRUE);
+    public static final BooleanSetting HIDE_PHONE_NUMBER = new BooleanSetting("lowmist_hide_phone_number", FALSE, true);
 
     // Notifications
     public static final BooleanSetting IGNORE_MUTED_MENTIONS = new BooleanSetting("lowmist_ignore_muted_mentions", FALSE);

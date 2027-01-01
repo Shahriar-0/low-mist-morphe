@@ -73,7 +73,8 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
                 Settings.STAY_OFFLINE,
                 Settings.HIDE_SCREENSHOT_NOTICE,
                 Settings.HIDE_LINK_LOOKUPS,
-                Settings.REMOVE_LINK_TRACKING
+                Settings.REMOVE_LINK_TRACKING,
+                Settings.HIDE_PHONE_NUMBER
         });
         categories.put("lowmist_category_notifications", new Setting<?>[]{
                 Settings.IGNORE_MUTED_MENTIONS
