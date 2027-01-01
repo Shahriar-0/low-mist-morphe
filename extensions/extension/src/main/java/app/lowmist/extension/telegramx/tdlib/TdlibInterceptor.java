@@ -1,5 +1,7 @@
 package app.lowmist.extension.telegramx.tdlib;
 
+import androidx.annotation.Nullable;
+
 import org.drinkless.tdlib.TdApi;
 
 /**
@@ -33,5 +35,16 @@ public interface TdlibInterceptor {
      * @param result  Can be {@link TdApi.Error}.
      */
     default void onResult(int clientId, TdApi.Function<?> request, TdApi.Object result) {
+    }
+
+    /**
+     * Called after {@link #onResult}. Lets an interceptor that removes things from a result look further, instead of
+     * giving the app an empty result. The app takes that as the end of a list, and never asks for more.
+     *
+     * @return The request to send instead, of which the app gets the result. Or null to use this result.
+     */
+    @Nullable
+    default TdApi.Function<?> getNextRequest(int clientId, TdApi.Function<?> request, TdApi.Object result) {
+        return null;
     }
 }

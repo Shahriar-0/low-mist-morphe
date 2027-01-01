@@ -4,9 +4,10 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
+import java.util.function.Function;
 
 /**
- * Used instead of the real class, which needs the native library. Each request is answered with {@link TdApi.Ok}.
+ * Used instead of the real class, which needs the native library.
  */
 public class Client {
 
@@ -31,6 +32,17 @@ public class Client {
      */
     public static final Queue<Event> events = new ArrayDeque<>();
 
+    /**
+     * Creates the result of a request.
+     */
+    public static Function<TdApi.Function<?>, TdApi.Object> answers = request -> new TdApi.Ok();
+
+    public static void reset() {
+        sent.clear();
+        events.clear();
+        answers = request -> new TdApi.Ok();
+    }
+
     public static synchronized int nativeClientReceive(
             int[] clientIds, long[] eventIds, TdApi.Object[] objects, double timeout) {
         int count = 0;
@@ -45,6 +57,6 @@ public class Client {
 
     public static synchronized void nativeClientSend(int clientId, long eventId, TdApi.Function<?> function) {
         sent.add(function);
-        events.add(new Event(clientId, eventId, new TdApi.Ok()));
+        events.add(new Event(clientId, eventId, answers.apply(function)));
     }
 }

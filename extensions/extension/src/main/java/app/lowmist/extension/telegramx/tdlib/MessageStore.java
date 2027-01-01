@@ -4,6 +4,8 @@ import androidx.annotation.Nullable;
 
 import org.drinkless.tdlib.TdApi;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -69,6 +71,19 @@ public final class MessageStore implements TdlibInterceptor {
         synchronized (messages) {
             return messages.get(new Key(clientId, chatId, messageId));
         }
+    }
+
+    /**
+     * @return The remembered messages of an account.
+     */
+    public static List<TdApi.Message> getAll(int clientId) {
+        List<TdApi.Message> result = new ArrayList<>();
+        synchronized (messages) {
+            for (Map.Entry<Key, StoredMessage> entry : messages.entrySet()) {
+                if (entry.getKey().clientId == clientId) result.add(entry.getValue().message);
+            }
+        }
+        return result;
     }
 
     private static void add(int clientId, TdApi.Message message) {

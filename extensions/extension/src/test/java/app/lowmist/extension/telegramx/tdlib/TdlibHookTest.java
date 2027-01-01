@@ -24,8 +24,7 @@ public class TdlibHookTest {
 
     @Before
     public void setUp() throws Exception {
-        Client.sent.clear();
-        Client.events.clear();
+        Client.reset();
         intercept(new TdlibInterceptor() {
         });
     }
@@ -145,5 +144,43 @@ public class TdlibHookTest {
 
         assertNotNull(result.get());
         assertTrue(result.get() instanceof TdApi.Ok);
+    }
+
+    @Test
+    public void appOnlyGetsTheResultOfTheLastRequest() throws Exception {
+        intercept(new TdlibInterceptor() {
+            @Override
+            public TdApi.Function<?> getNextRequest(int clientId, TdApi.Function<?> request, TdApi.Object result) {
+                return ((TdApi.GetChatHistory) request).fromMessageId > 0
+                        ? new TdApi.GetChatHistory(CHANNEL, 0, 0, 10, false)
+                        : null;
+            }
+        });
+        TdlibHook.send(CLIENT, 7, new TdApi.GetChatHistory(CHANNEL, 100, 0, 10, false));
+
+        assertEquals(1, receive());
+        assertTrue(eventIds[0] < 0);
+        assertEquals(1, receive());
+        assertEquals(7, eventIds[0]);
+        assertEquals(0, receive());
+        assertEquals(2, Client.sent.size());
+    }
+
+    @Test
+    public void lookingFurtherEnds() throws Exception {
+        intercept(new TdlibInterceptor() {
+            @Override
+            public TdApi.Function<?> getNextRequest(int clientId, TdApi.Function<?> request, TdApi.Object result) {
+                return request;
+            }
+        });
+        TdlibHook.send(CLIENT, 8, new TdApi.GetMessages());
+
+        int attempts = 0;
+        do {
+            assertEquals(1, receive());
+            assertTrue(++attempts < 100);
+        } while (eventIds[0] < 0);
+        assertEquals(8, eventIds[0]);
     }
 }

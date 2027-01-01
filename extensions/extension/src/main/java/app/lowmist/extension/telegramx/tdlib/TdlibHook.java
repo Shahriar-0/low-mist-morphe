@@ -44,6 +44,24 @@ public final class TdlibHook {
         }
     }
 
+    private static final class PendingRequest {
+        final TdApi.Function<?> function;
+        /**
+         * How many requests were sent for the one of the app.
+         */
+        final int count;
+
+        PendingRequest(TdApi.Function<?> function, int count) {
+            this.function = function;
+            this.count = count;
+        }
+    }
+
+    /**
+     * Stops {@link TdlibInterceptor#getNextRequest} from going on forever.
+     */
+    private static final int MAXIMUM_REQUESTS = 50;
+
     /**
      * The app ignores a result with an id that it did not send.
      */
@@ -59,7 +77,7 @@ public final class TdlibHook {
     /**
      * Requests of the app that are not answered yet. TDLib answers every request, so these are always removed again.
      */
-    private static final Map<Long, TdApi.Function<?>> pendingRequests = new ConcurrentHashMap<>();
+    private static final Map<Long, PendingRequest> pendingRequests = new ConcurrentHashMap<>();
     private static final Map<Long, TdApi.Object> pendingAnswers = new ConcurrentHashMap<>();
     private static final Map<Long, ResultCallback> ownRequests = new ConcurrentHashMap<>();
     private static final Queue<InjectedUpdate> injectedUpdates = new ConcurrentLinkedQueue<>();
@@ -76,6 +94,7 @@ public final class TdlibHook {
         List<TdlibInterceptor> list = new ArrayList<>();
         // These only remember what the app was sent, and must see it before anything is changed.
         list.add(new ChatStore());
+        list.add(new UserStore());
         list.add(new MessageStore());
         addInterceptors(list);
         return list.toArray(new TdlibInterceptor[0]);
@@ -111,7 +130,7 @@ public final class TdlibHook {
             }
         }
 
-        pendingRequests.put(eventId, function);
+        pendingRequests.put(eventId, new PendingRequest(function, 1));
         Client.nativeClientSend(clientId, eventId, function);
     }
 
@@ -134,7 +153,12 @@ public final class TdlibHook {
             } else if (eventId >= FIRST_OWN_EVENT_ID) {
                 onOwnResult(eventId, events[i]);
             } else {
-                events[i] = onResult(clientIds[i], eventId, events[i]);
+                TdApi.Object result = onResult(clientIds[i], eventId, events[i]);
+                if (result == null) {
+                    eventIds[i] = IGNORED_EVENT_ID;
+                } else {
+                    events[i] = result;
+                }
             }
         }
 
@@ -167,16 +191,29 @@ public final class TdlibHook {
         return true;
     }
 
+    /**
+     * @return The result for the app, or null if it gets the result of another request later.
+     */
+    @Nullable
     private static TdApi.Object onResult(int clientId, long eventId, TdApi.Object result) {
         TdApi.Object answer = pendingAnswers.remove(eventId);
         if (answer != null) return answer;
 
-        TdApi.Function<?> request = pendingRequests.remove(eventId);
-        if (request == null) return result;
+        PendingRequest pending = pendingRequests.remove(eventId);
+        if (pending == null) return result;
 
         for (TdlibInterceptor interceptor : interceptors) {
             try {
-                interceptor.onResult(clientId, request, result);
+                interceptor.onResult(clientId, pending.function, result);
+
+                TdApi.Function<?> next = pending.count < MAXIMUM_REQUESTS
+                        ? interceptor.getNextRequest(clientId, pending.function, result)
+                        : null;
+                if (next != null) {
+                    pendingRequests.put(eventId, new PendingRequest(next, pending.count + 1));
+                    Client.nativeClientSend(clientId, eventId, next);
+                    return null;
+                }
             } catch (Exception ex) {
                 Logger.printException(() -> "onResult failure: " + interceptor.getClass().getSimpleName(), ex);
             }
@@ -221,6 +258,13 @@ public final class TdlibHook {
         final long eventId = lastOwnEventId.incrementAndGet();
         ownRequests.put(eventId, callback);
         Client.nativeClientSend(clientId, eventId, function);
+    }
+
+    /**
+     * Runs something on the TDLib thread, between two updates.
+     */
+    public static void post(int clientId, Runnable task) {
+        request(clientId, new TdApi.SetAlarm(0), result -> task.run());
     }
 
     /**

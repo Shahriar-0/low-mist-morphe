@@ -14,6 +14,7 @@ MessageProperties
 SponsoredMessages
 SponsoredChats
 VideoMessageAdvertisements
+MessageSenders
 
 # Chats
 Chat
@@ -25,6 +26,18 @@ ChatTypeSecret
 ChatPosition
 ChatSourceMtprotoProxy
 ChatSourcePublicServiceAnnouncement
+ChatListMain
+ChatListArchive
+ChatListFolder
+BlockListMain
+ChatNotificationSettings
+ScopeNotificationSettings
+NotificationSettingsScopePrivateChats
+NotificationSettingsScopeGroupChats
+NotificationSettingsScopeChannelChats
+User
+Usernames
+UserTypeBot
 
 # Messages
 Message
@@ -62,6 +75,13 @@ MessageSourceChatHistory
 MessageSourceMessageThreadHistory
 MessageSourceForumTopicHistory
 MessageSourceDirectMessagesChatTopicHistory
+MessagePoll
+Poll
+MessageChatUpgradeTo
+MessageSenderUser
+MessageSenderChat
+UnreadReaction
+MessageSourceScreenshot
 
 # File types
 FileTypeAudio
@@ -107,6 +127,27 @@ UpdateMessageSendFailed
 UpdateDeleteMessages
 UpdateSuggestedActions
 SuggestedActionSetBirthdate
+UpdateUser
+UpdateOption
+UpdateAuthorizationState
+UpdateChatAction
+UpdateChatBlockList
+UpdateChatReadInbox
+UpdateChatIsMarkedAsUnread
+UpdateChatNotificationSettings
+UpdateScopeNotificationSettings
+UpdateUnreadMessageCount
+UpdateUnreadChatCount
+UpdateNotificationGroup
+UpdateNotification
+UpdateActiveNotifications
+NotificationGroup
+Notification
+NotificationGroupTypeMentions
+NotificationTypeNewMessage
+NotificationTypeNewPushMessage
+AuthorizationStateReady
+AuthorizationStateClosed
 
 # Requests
 SearchChats
@@ -131,6 +172,17 @@ DeleteChat
 DeleteChatMessagesBySender
 DeleteChatMessagesByDate
 LeaveChat
+OptionValueInteger
+GetChatHistory
+GetMessageThreadHistory
+GetForumTopicHistory
+SearchChatMessages
+SearchMessages
+GetBlockedMessageSenders
+SetMessageSenderBlockList
+OpenChat
+CloseChat
+GetLinkPreview
 
 # Only used by tests.
 MessageSelfDestructTypeImmediately

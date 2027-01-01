@@ -8,6 +8,9 @@ public class TdApi {
     public abstract static class Function<R extends Object> extends Object {
     }
 
+    public static class ActiveStoryState extends Object {
+    }
+
     public static class AlternativeVideo extends Object {
     }
 
@@ -65,7 +68,19 @@ public class TdApi {
         }
     }
 
-    public static class BlockList extends Object {
+    public abstract static class AuthorizationState extends Object {
+    }
+
+    public static class AuthorizationStateClosed extends AuthorizationState {
+    }
+
+    public static class AuthorizationStateReady extends AuthorizationState {
+    }
+
+    public abstract static class BlockList extends Object {
+    }
+
+    public static class BlockListMain extends BlockList {
     }
 
     public static class BusinessBotManageBar extends Object {
@@ -187,10 +202,65 @@ public class TdApi {
     public static class ChatJoinRequestsInfo extends Object {
     }
 
-    public static class ChatList extends Object {
+    public abstract static class ChatList extends Object {
+    }
+
+    public static class ChatListArchive extends ChatList {
+    }
+
+    public static class ChatListFolder extends ChatList {
+        public int chatFolderId;
+
+        public ChatListFolder() {
+        }
+
+        public ChatListFolder(int chatFolderId) {
+            this.chatFolderId = chatFolderId;
+        }
+    }
+
+    public static class ChatListMain extends ChatList {
     }
 
     public static class ChatNotificationSettings extends Object {
+        public boolean useDefaultMuteFor;
+        public int muteFor;
+        public boolean useDefaultSound;
+        public long soundId;
+        public boolean useDefaultShowPreview;
+        public boolean showPreview;
+        public boolean useDefaultMuteStories;
+        public boolean muteStories;
+        public boolean useDefaultStorySound;
+        public long storySoundId;
+        public boolean useDefaultShowStoryPoster;
+        public boolean showStoryPoster;
+        public boolean useDefaultDisablePinnedMessageNotifications;
+        public boolean disablePinnedMessageNotifications;
+        public boolean useDefaultDisableMentionNotifications;
+        public boolean disableMentionNotifications;
+
+        public ChatNotificationSettings() {
+        }
+
+        public ChatNotificationSettings(boolean useDefaultMuteFor, int muteFor, boolean useDefaultSound, long soundId, boolean useDefaultShowPreview, boolean showPreview, boolean useDefaultMuteStories, boolean muteStories, boolean useDefaultStorySound, long storySoundId, boolean useDefaultShowStoryPoster, boolean showStoryPoster, boolean useDefaultDisablePinnedMessageNotifications, boolean disablePinnedMessageNotifications, boolean useDefaultDisableMentionNotifications, boolean disableMentionNotifications) {
+            this.useDefaultMuteFor = useDefaultMuteFor;
+            this.muteFor = muteFor;
+            this.useDefaultSound = useDefaultSound;
+            this.soundId = soundId;
+            this.useDefaultShowPreview = useDefaultShowPreview;
+            this.showPreview = showPreview;
+            this.useDefaultMuteStories = useDefaultMuteStories;
+            this.muteStories = muteStories;
+            this.useDefaultStorySound = useDefaultStorySound;
+            this.storySoundId = storySoundId;
+            this.useDefaultShowStoryPoster = useDefaultShowStoryPoster;
+            this.showStoryPoster = showStoryPoster;
+            this.useDefaultDisablePinnedMessageNotifications = useDefaultDisablePinnedMessageNotifications;
+            this.disablePinnedMessageNotifications = disablePinnedMessageNotifications;
+            this.useDefaultDisableMentionNotifications = useDefaultDisableMentionNotifications;
+            this.disableMentionNotifications = disableMentionNotifications;
+        }
     }
 
     public static class ChatPermissions extends Object {
@@ -299,6 +369,17 @@ public class TdApi {
         public Chats(int totalCount, long[] chatIds) {
             this.totalCount = totalCount;
             this.chatIds = chatIds;
+        }
+    }
+
+    public static class CloseChat extends Function<Ok> {
+        public long chatId;
+
+        public CloseChat() {
+        }
+
+        public CloseChat(long chatId) {
+            this.chatId = chatId;
         }
     }
 
@@ -536,6 +617,40 @@ public class TdApi {
         }
     }
 
+    public static class GetBlockedMessageSenders extends Function<MessageSenders> {
+        public BlockList blockList;
+        public int offset;
+        public int limit;
+
+        public GetBlockedMessageSenders() {
+        }
+
+        public GetBlockedMessageSenders(BlockList blockList, int offset, int limit) {
+            this.blockList = blockList;
+            this.offset = offset;
+            this.limit = limit;
+        }
+    }
+
+    public static class GetChatHistory extends Function<Messages> {
+        public long chatId;
+        public long fromMessageId;
+        public int offset;
+        public int limit;
+        public boolean onlyLocal;
+
+        public GetChatHistory() {
+        }
+
+        public GetChatHistory(long chatId, long fromMessageId, int offset, int limit, boolean onlyLocal) {
+            this.chatId = chatId;
+            this.fromMessageId = fromMessageId;
+            this.offset = offset;
+            this.limit = limit;
+            this.onlyLocal = onlyLocal;
+        }
+    }
+
     public static class GetChatSponsoredMessages extends Function<SponsoredMessages> {
         public long chatId;
 
@@ -544,6 +659,38 @@ public class TdApi {
 
         public GetChatSponsoredMessages(long chatId) {
             this.chatId = chatId;
+        }
+    }
+
+    public static class GetForumTopicHistory extends Function<Messages> {
+        public long chatId;
+        public int forumTopicId;
+        public long fromMessageId;
+        public int offset;
+        public int limit;
+
+        public GetForumTopicHistory() {
+        }
+
+        public GetForumTopicHistory(long chatId, int forumTopicId, long fromMessageId, int offset, int limit) {
+            this.chatId = chatId;
+            this.forumTopicId = forumTopicId;
+            this.fromMessageId = fromMessageId;
+            this.offset = offset;
+            this.limit = limit;
+        }
+    }
+
+    public static class GetLinkPreview extends Function<LinkPreview> {
+        public FormattedText text;
+        public LinkPreviewOptions linkPreviewOptions;
+
+        public GetLinkPreview() {
+        }
+
+        public GetLinkPreview(FormattedText text, LinkPreviewOptions linkPreviewOptions) {
+            this.text = text;
+            this.linkPreviewOptions = linkPreviewOptions;
         }
     }
 
@@ -557,6 +704,25 @@ public class TdApi {
         public GetMessageProperties(long chatId, long messageId) {
             this.chatId = chatId;
             this.messageId = messageId;
+        }
+    }
+
+    public static class GetMessageThreadHistory extends Function<Messages> {
+        public long chatId;
+        public long messageId;
+        public long fromMessageId;
+        public int offset;
+        public int limit;
+
+        public GetMessageThreadHistory() {
+        }
+
+        public GetMessageThreadHistory(long chatId, long messageId, long fromMessageId, int offset, int limit) {
+            this.chatId = chatId;
+            this.messageId = messageId;
+            this.fromMessageId = fromMessageId;
+            this.offset = offset;
+            this.limit = limit;
         }
     }
 
@@ -1162,6 +1328,17 @@ public class TdApi {
         }
     }
 
+    public static class MessageChatUpgradeTo extends MessageContent {
+        public long supergroupId;
+
+        public MessageChatUpgradeTo() {
+        }
+
+        public MessageChatUpgradeTo(long supergroupId) {
+            this.supergroupId = supergroupId;
+        }
+    }
+
     public static class MessageContact extends MessageContent {
         public Contact contact;
 
@@ -1263,6 +1440,23 @@ public class TdApi {
             this.showCaptionAboveMedia = showCaptionAboveMedia;
             this.hasSpoiler = hasSpoiler;
             this.isSecret = isSecret;
+        }
+    }
+
+    public static class MessagePoll extends MessageContent {
+        public Poll poll;
+        public FormattedText description;
+        public PollMedia media;
+        public boolean canAddOption;
+
+        public MessagePoll() {
+        }
+
+        public MessagePoll(Poll poll, FormattedText description, PollMedia media, boolean canAddOption) {
+            this.poll = poll;
+            this.description = description;
+            this.media = media;
+            this.canAddOption = canAddOption;
         }
     }
 
@@ -1401,7 +1595,42 @@ public class TdApi {
         }
     }
 
-    public static class MessageSender extends Object {
+    public abstract static class MessageSender extends Object {
+    }
+
+    public static class MessageSenderChat extends MessageSender {
+        public long chatId;
+
+        public MessageSenderChat() {
+        }
+
+        public MessageSenderChat(long chatId) {
+            this.chatId = chatId;
+        }
+    }
+
+    public static class MessageSenderUser extends MessageSender {
+        public long userId;
+
+        public MessageSenderUser() {
+        }
+
+        public MessageSenderUser(long userId) {
+            this.userId = userId;
+        }
+    }
+
+    public static class MessageSenders extends Object {
+        public int totalCount;
+        public MessageSender[] senders;
+
+        public MessageSenders() {
+        }
+
+        public MessageSenders(int totalCount, MessageSender[] senders) {
+            this.totalCount = totalCount;
+            this.senders = senders;
+        }
     }
 
     public static class MessageSendingState extends Object {
@@ -1420,6 +1649,9 @@ public class TdApi {
     }
 
     public static class MessageSourceMessageThreadHistory extends MessageSource {
+    }
+
+    public static class MessageSourceScreenshot extends MessageSource {
     }
 
     public static class MessageSticker extends MessageContent {
@@ -1558,7 +1790,107 @@ public class TdApi {
     public static class Minithumbnail extends Object {
     }
 
+    public static class Notification extends Object {
+        public int id;
+        public int date;
+        public boolean isSilent;
+        public NotificationType type;
+
+        public Notification() {
+        }
+
+        public Notification(int id, int date, boolean isSilent, NotificationType type) {
+            this.id = id;
+            this.date = date;
+            this.isSilent = isSilent;
+            this.type = type;
+        }
+    }
+
+    public static class NotificationGroup extends Object {
+        public int id;
+        public NotificationGroupType type;
+        public long chatId;
+        public int totalCount;
+        public Notification[] notifications;
+
+        public NotificationGroup() {
+        }
+
+        public NotificationGroup(int id, NotificationGroupType type, long chatId, int totalCount, Notification[] notifications) {
+            this.id = id;
+            this.type = type;
+            this.chatId = chatId;
+            this.totalCount = totalCount;
+            this.notifications = notifications;
+        }
+    }
+
+    public abstract static class NotificationGroupType extends Object {
+    }
+
+    public static class NotificationGroupTypeMentions extends NotificationGroupType {
+    }
+
+    public abstract static class NotificationSettingsScope extends Object {
+    }
+
+    public static class NotificationSettingsScopeChannelChats extends NotificationSettingsScope {
+    }
+
+    public static class NotificationSettingsScopeGroupChats extends NotificationSettingsScope {
+    }
+
+    public static class NotificationSettingsScopePrivateChats extends NotificationSettingsScope {
+    }
+
+    public abstract static class NotificationType extends Object {
+    }
+
+    public static class NotificationTypeNewMessage extends NotificationType {
+        public Message message;
+        public boolean showPreview;
+
+        public NotificationTypeNewMessage() {
+        }
+
+        public NotificationTypeNewMessage(Message message, boolean showPreview) {
+            this.message = message;
+            this.showPreview = showPreview;
+        }
+    }
+
+    public static class NotificationTypeNewPushMessage extends NotificationType {
+        public long messageId;
+        public MessageSender senderId;
+        public String senderName;
+        public boolean isOutgoing;
+        public PushMessageContent content;
+
+        public NotificationTypeNewPushMessage() {
+        }
+
+        public NotificationTypeNewPushMessage(long messageId, MessageSender senderId, String senderName, boolean isOutgoing, PushMessageContent content) {
+            this.messageId = messageId;
+            this.senderId = senderId;
+            this.senderName = senderName;
+            this.isOutgoing = isOutgoing;
+            this.content = content;
+        }
+    }
+
     public static class Ok extends Object {
+    }
+
+    public static class OpenChat extends Function<Ok> {
+        public long chatId;
+
+        public OpenChat() {
+        }
+
+        public OpenChat(long chatId) {
+            this.chatId = chatId;
+        }
     }
 
     public static class OpenMessageContent extends Function<Ok> {
@@ -1584,6 +1916,17 @@ public class TdApi {
         }
 
         public OptionValueBoolean(boolean value) {
+            this.value = value;
+        }
+    }
+
+    public static class OptionValueInteger extends OptionValue {
+        public long value;
+
+        public OptionValueInteger() {
+        }
+
+        public OptionValueInteger(long value) {
             this.value = value;
         }
     }
@@ -1625,6 +1968,72 @@ public class TdApi {
         }
     }
 
+    public static class Poll extends Object {
+        public long id;
+        public FormattedText question;
+        public PollOption[] options;
+        public int totalVoterCount;
+        public MessageSender[] recentVoterIds;
+        public boolean canGetVoters;
+        public boolean canSeeResults;
+        public boolean isAnonymous;
+        public boolean allowsMultipleAnswers;
+        public boolean allowsRevoting;
+        public boolean membersOnly;
+        public String[] countryCodes;
+        public int[] optionOrder;
+        public PollType type;
+        public int openPeriod;
+        public int closeDate;
+        public boolean isClosed;
+        public PollVoteRestrictionReason voteRestrictionReason;
+
+        public Poll() {
+        }
+
+        public Poll(long id, FormattedText question, PollOption[] options, int totalVoterCount, MessageSender[] recentVoterIds, boolean canGetVoters, boolean canSeeResults, boolean isAnonymous, boolean allowsMultipleAnswers, boolean allowsRevoting, boolean membersOnly, String[] countryCodes, int[] optionOrder, PollType type, int openPeriod, int closeDate, boolean isClosed, PollVoteRestrictionReason voteRestrictionReason) {
+            this.id = id;
+            this.question = question;
+            this.options = options;
+            this.totalVoterCount = totalVoterCount;
+            this.recentVoterIds = recentVoterIds;
+            this.canGetVoters = canGetVoters;
+            this.canSeeResults = canSeeResults;
+            this.isAnonymous = isAnonymous;
+            this.allowsMultipleAnswers = allowsMultipleAnswers;
+            this.allowsRevoting = allowsRevoting;
+            this.membersOnly = membersOnly;
+            this.countryCodes = countryCodes;
+            this.optionOrder = optionOrder;
+            this.type = type;
+            this.openPeriod = openPeriod;
+            this.closeDate = closeDate;
+            this.isClosed = isClosed;
+            this.voteRestrictionReason = voteRestrictionReason;
+        }
+    }
+
+    public static class PollMedia extends Object {
+    }
+
+    public static class PollOption extends Object {
+    }
+
+    public static class PollType extends Object {
+    }
+
+    public static class PollVoteRestrictionReason extends Object {
+    }
+
+    public static class ProfilePhoto extends Object {
+    }
+
+    public static class PushMessageContent extends Object {
+    }
+
+    public static class ReactionType extends Object {
+    }
+
     public static class RemoteFile extends Object {
     }
 
@@ -1632,6 +2041,58 @@ public class TdApi {
     }
 
     public static class RestrictionInfo extends Object {
+    }
+
+    public static class ScopeNotificationSettings extends Object {
+        public int muteFor;
+        public long soundId;
+        public boolean showPreview;
+        public boolean useDefaultMuteStories;
+        public boolean muteStories;
+        public long storySoundId;
+        public boolean showStoryPoster;
+        public boolean disablePinnedMessageNotifications;
+        public boolean disableMentionNotifications;
+
+        public ScopeNotificationSettings() {
+        }
+
+        public ScopeNotificationSettings(int muteFor, long soundId, boolean showPreview, boolean useDefaultMuteStories, boolean muteStories, long storySoundId, boolean showStoryPoster, boolean disablePinnedMessageNotifications, boolean disableMentionNotifications) {
+            this.muteFor = muteFor;
+            this.soundId = soundId;
+            this.showPreview = showPreview;
+            this.useDefaultMuteStories = useDefaultMuteStories;
+            this.muteStories = muteStories;
+            this.storySoundId = storySoundId;
+            this.showStoryPoster = showStoryPoster;
+            this.disablePinnedMessageNotifications = disablePinnedMessageNotifications;
+            this.disableMentionNotifications = disableMentionNotifications;
+        }
+    }
+
+    public static class SearchChatMessages extends Function<FoundChatMessages> {
+        public long chatId;
+        public MessageTopic topicId;
+        public String query;
+        public MessageSender senderId;
+        public long fromMessageId;
+        public int offset;
+        public int limit;
+        public SearchMessagesFilter filter;
+
+        public SearchChatMessages() {
+        }
+
+        public SearchChatMessages(long chatId, MessageTopic topicId, String query, MessageSender senderId, long fromMessageId, int offset, int limit, SearchMessagesFilter filter) {
+            this.chatId = chatId;
+            this.topicId = topicId;
+            this.query = query;
+            this.senderId = senderId;
+            this.fromMessageId = fromMessageId;
+            this.offset = offset;
+            this.limit = limit;
+            this.filter = filter;
+        }
     }
 
     public static class SearchChatTypeFilter extends Object {
@@ -1650,6 +2111,37 @@ public class TdApi {
             this.typeFilter = typeFilter;
             this.limit = limit;
         }
+    }
+
+    public static class SearchMessages extends Function<FoundMessages> {
+        public ChatList chatList;
+        public String query;
+        public String offset;
+        public int limit;
+        public SearchMessagesFilter filter;
+        public SearchMessagesChatTypeFilter chatTypeFilter;
+        public int minDate;
+        public int maxDate;
+
+        public SearchMessages() {
+        }
+
+        public SearchMessages(ChatList chatList, String query, String offset, int limit, SearchMessagesFilter filter, SearchMessagesChatTypeFilter chatTypeFilter, int minDate, int maxDate) {
+            this.chatList = chatList;
+            this.query = query;
+            this.offset = offset;
+            this.limit = limit;
+            this.filter = filter;
+            this.chatTypeFilter = chatTypeFilter;
+            this.minDate = minDate;
+            this.maxDate = maxDate;
+        }
+    }
+
+    public static class SearchMessagesChatTypeFilter extends Object {
+    }
+
+    public static class SearchMessagesFilter extends Object {
     }
 
     public static class SendChatAction extends Function<Ok> {
@@ -1717,6 +2209,19 @@ public class TdApi {
 
         public SetAlarm(double seconds) {
             this.seconds = seconds;
+        }
+    }
+
+    public static class SetMessageSenderBlockList extends Function<Ok> {
+        public MessageSender senderId;
+        public BlockList blockList;
+
+        public SetMessageSenderBlockList() {
+        }
+
+        public SetMessageSenderBlockList(MessageSender senderId, BlockList blockList) {
+            this.senderId = senderId;
+            this.blockList = blockList;
         }
     }
 
@@ -1859,9 +2364,73 @@ public class TdApi {
     }
 
     public static class UnreadReaction extends Object {
+        public ReactionType type;
+        public MessageSender senderId;
+        public boolean isBig;
+
+        public UnreadReaction() {
+        }
+
+        public UnreadReaction(ReactionType type, MessageSender senderId, boolean isBig) {
+            this.type = type;
+            this.senderId = senderId;
+            this.isBig = isBig;
+        }
     }
 
     public abstract static class Update extends Object {
+    }
+
+    public static class UpdateActiveNotifications extends Update {
+        public NotificationGroup[] groups;
+
+        public UpdateActiveNotifications() {
+        }
+
+        public UpdateActiveNotifications(NotificationGroup[] groups) {
+            this.groups = groups;
+        }
+    }
+
+    public static class UpdateAuthorizationState extends Update {
+        public AuthorizationState authorizationState;
+
+        public UpdateAuthorizationState() {
+        }
+
+        public UpdateAuthorizationState(AuthorizationState authorizationState) {
+            this.authorizationState = authorizationState;
+        }
+    }
+
+    public static class UpdateChatAction extends Update {
+        public long chatId;
+        public MessageTopic topicId;
+        public MessageSender senderId;
+        public ChatAction action;
+
+        public UpdateChatAction() {
+        }
+
+        public UpdateChatAction(long chatId, MessageTopic topicId, MessageSender senderId, ChatAction action) {
+            this.chatId = chatId;
+            this.topicId = topicId;
+            this.senderId = senderId;
+            this.action = action;
+        }
+    }
+
+    public static class UpdateChatBlockList extends Update {
+        public long chatId;
+        public BlockList blockList;
+
+        public UpdateChatBlockList() {
+        }
+
+        public UpdateChatBlockList(long chatId, BlockList blockList) {
+            this.chatId = chatId;
+            this.blockList = blockList;
+        }
     }
 
     public static class UpdateChatDraftMessage extends Update {
@@ -1892,6 +2461,19 @@ public class TdApi {
         }
     }
 
+    public static class UpdateChatIsMarkedAsUnread extends Update {
+        public long chatId;
+        public boolean isMarkedAsUnread;
+
+        public UpdateChatIsMarkedAsUnread() {
+        }
+
+        public UpdateChatIsMarkedAsUnread(long chatId, boolean isMarkedAsUnread) {
+            this.chatId = chatId;
+            this.isMarkedAsUnread = isMarkedAsUnread;
+        }
+    }
+
     public static class UpdateChatLastMessage extends Update {
         public long chatId;
         public Message lastMessage;
@@ -1907,6 +2489,19 @@ public class TdApi {
         }
     }
 
+    public static class UpdateChatNotificationSettings extends Update {
+        public long chatId;
+        public ChatNotificationSettings notificationSettings;
+
+        public UpdateChatNotificationSettings() {
+        }
+
+        public UpdateChatNotificationSettings(long chatId, ChatNotificationSettings notificationSettings) {
+            this.chatId = chatId;
+            this.notificationSettings = notificationSettings;
+        }
+    }
+
     public static class UpdateChatPosition extends Update {
         public long chatId;
         public ChatPosition position;
@@ -1917,6 +2512,21 @@ public class TdApi {
         public UpdateChatPosition(long chatId, ChatPosition position) {
             this.chatId = chatId;
             this.position = position;
+        }
+    }
+
+    public static class UpdateChatReadInbox extends Update {
+        public long chatId;
+        public long lastReadInboxMessageId;
+        public int unreadCount;
+
+        public UpdateChatReadInbox() {
+        }
+
+        public UpdateChatReadInbox(long chatId, long lastReadInboxMessageId, int unreadCount) {
+            this.chatId = chatId;
+            this.lastReadInboxMessageId = lastReadInboxMessageId;
+            this.unreadCount = unreadCount;
         }
     }
 
@@ -2015,6 +2625,70 @@ public class TdApi {
         }
     }
 
+    public static class UpdateNotification extends Update {
+        public int notificationGroupId;
+        public Notification notification;
+
+        public UpdateNotification() {
+        }
+
+        public UpdateNotification(int notificationGroupId, Notification notification) {
+            this.notificationGroupId = notificationGroupId;
+            this.notification = notification;
+        }
+    }
+
+    public static class UpdateNotificationGroup extends Update {
+        public int notificationGroupId;
+        public NotificationGroupType type;
+        public long chatId;
+        public long notificationSettingsChatId;
+        public long notificationSoundId;
+        public int totalCount;
+        public Notification[] addedNotifications;
+        public int[] removedNotificationIds;
+
+        public UpdateNotificationGroup() {
+        }
+
+        public UpdateNotificationGroup(int notificationGroupId, NotificationGroupType type, long chatId, long notificationSettingsChatId, long notificationSoundId, int totalCount, Notification[] addedNotifications, int[] removedNotificationIds) {
+            this.notificationGroupId = notificationGroupId;
+            this.type = type;
+            this.chatId = chatId;
+            this.notificationSettingsChatId = notificationSettingsChatId;
+            this.notificationSoundId = notificationSoundId;
+            this.totalCount = totalCount;
+            this.addedNotifications = addedNotifications;
+            this.removedNotificationIds = removedNotificationIds;
+        }
+    }
+
+    public static class UpdateOption extends Update {
+        public String name;
+        public OptionValue value;
+
+        public UpdateOption() {
+        }
+
+        public UpdateOption(String name, OptionValue value) {
+            this.name = name;
+            this.value = value;
+        }
+    }
+
+    public static class UpdateScopeNotificationSettings extends Update {
+        public NotificationSettingsScope scope;
+        public ScopeNotificationSettings notificationSettings;
+
+        public UpdateScopeNotificationSettings() {
+        }
+
+        public UpdateScopeNotificationSettings(NotificationSettingsScope scope, ScopeNotificationSettings notificationSettings) {
+            this.scope = scope;
+            this.notificationSettings = notificationSettings;
+        }
+    }
+
     public static class UpdateSuggestedActions extends Update {
         public SuggestedAction[] addedActions;
         public SuggestedAction[] removedActions;
@@ -2028,10 +2702,189 @@ public class TdApi {
         }
     }
 
+    public static class UpdateUnreadChatCount extends Update {
+        public ChatList chatList;
+        public int totalCount;
+        public int unreadCount;
+        public int unreadUnmutedCount;
+        public int markedAsUnreadCount;
+        public int markedAsUnreadUnmutedCount;
+
+        public UpdateUnreadChatCount() {
+        }
+
+        public UpdateUnreadChatCount(ChatList chatList, int totalCount, int unreadCount, int unreadUnmutedCount, int markedAsUnreadCount, int markedAsUnreadUnmutedCount) {
+            this.chatList = chatList;
+            this.totalCount = totalCount;
+            this.unreadCount = unreadCount;
+            this.unreadUnmutedCount = unreadUnmutedCount;
+            this.markedAsUnreadCount = markedAsUnreadCount;
+            this.markedAsUnreadUnmutedCount = markedAsUnreadUnmutedCount;
+        }
+    }
+
+    public static class UpdateUnreadMessageCount extends Update {
+        public ChatList chatList;
+        public int unreadCount;
+        public int unreadUnmutedCount;
+
+        public UpdateUnreadMessageCount() {
+        }
+
+        public UpdateUnreadMessageCount(ChatList chatList, int unreadCount, int unreadUnmutedCount) {
+            this.chatList = chatList;
+            this.unreadCount = unreadCount;
+            this.unreadUnmutedCount = unreadUnmutedCount;
+        }
+    }
+
+    public static class UpdateUser extends Update {
+        public User user;
+
+        public UpdateUser() {
+        }
+
+        public UpdateUser(User user) {
+            this.user = user;
+        }
+    }
+
     public static class UpgradedGiftColors extends Object {
     }
 
+    public static class User extends Object {
+        public long id;
+        public String firstName;
+        public String lastName;
+        public Usernames usernames;
+        public String phoneNumber;
+        public UserStatus status;
+        public ProfilePhoto profilePhoto;
+        public int accentColorId;
+        public long backgroundCustomEmojiId;
+        public UpgradedGiftColors upgradedGiftColors;
+        public int profileAccentColorId;
+        public long profileBackgroundCustomEmojiId;
+        public EmojiStatus emojiStatus;
+        public boolean isContact;
+        public boolean isMutualContact;
+        public boolean isCloseFriend;
+        public VerificationStatus verificationStatus;
+        public boolean isPremium;
+        public boolean isSupport;
+        public RestrictionInfo restrictionInfo;
+        public ActiveStoryState activeStoryState;
+        public boolean restrictsNewChats;
+        public long paidMessageStarCount;
+        public boolean haveAccess;
+        public UserType type;
+        public String languageCode;
+        public boolean addedToAttachmentMenu;
+
+        public User() {
+        }
+
+        public User(long id, String firstName, String lastName, Usernames usernames, String phoneNumber, UserStatus status, ProfilePhoto profilePhoto, int accentColorId, long backgroundCustomEmojiId, UpgradedGiftColors upgradedGiftColors, int profileAccentColorId, long profileBackgroundCustomEmojiId, EmojiStatus emojiStatus, boolean isContact, boolean isMutualContact, boolean isCloseFriend, VerificationStatus verificationStatus, boolean isPremium, boolean isSupport, RestrictionInfo restrictionInfo, ActiveStoryState activeStoryState, boolean restrictsNewChats, long paidMessageStarCount, boolean haveAccess, UserType type, String languageCode, boolean addedToAttachmentMenu) {
+            this.id = id;
+            this.firstName = firstName;
+            this.lastName = lastName;
+            this.usernames = usernames;
+            this.phoneNumber = phoneNumber;
+            this.status = status;
+            this.profilePhoto = profilePhoto;
+            this.accentColorId = accentColorId;
+            this.backgroundCustomEmojiId = backgroundCustomEmojiId;
+            this.upgradedGiftColors = upgradedGiftColors;
+            this.profileAccentColorId = profileAccentColorId;
+            this.profileBackgroundCustomEmojiId = profileBackgroundCustomEmojiId;
+            this.emojiStatus = emojiStatus;
+            this.isContact = isContact;
+            this.isMutualContact = isMutualContact;
+            this.isCloseFriend = isCloseFriend;
+            this.verificationStatus = verificationStatus;
+            this.isPremium = isPremium;
+            this.isSupport = isSupport;
+            this.restrictionInfo = restrictionInfo;
+            this.activeStoryState = activeStoryState;
+            this.restrictsNewChats = restrictsNewChats;
+            this.paidMessageStarCount = paidMessageStarCount;
+            this.haveAccess = haveAccess;
+            this.type = type;
+            this.languageCode = languageCode;
+            this.addedToAttachmentMenu = addedToAttachmentMenu;
+        }
+    }
+
+    public static class UserStatus extends Object {
+    }
+
+    public abstract static class UserType extends Object {
+    }
+
+    public static class UserTypeBot extends UserType {
+        public boolean canBeEdited;
+        public boolean canJoinGroups;
+        public boolean canReadAllGroupMessages;
+        public boolean hasMainWebApp;
+        public boolean hasTopics;
+        public boolean hasTopicSidebar;
+        public boolean allowsUsersToCreateTopics;
+        public boolean canManageBots;
+        public boolean isInline;
+        public String inlineQueryPlaceholder;
+        public boolean supportsGuestQueries;
+        public boolean isGuard;
+        public boolean needLocation;
+        public boolean canConnectToBusiness;
+        public boolean canBeAddedToAttachmentMenu;
+        public int activeUserCount;
+
+        public UserTypeBot() {
+        }
+
+        public UserTypeBot(boolean canBeEdited, boolean canJoinGroups, boolean canReadAllGroupMessages, boolean hasMainWebApp, boolean hasTopics, boolean hasTopicSidebar, boolean allowsUsersToCreateTopics, boolean canManageBots, boolean isInline, String inlineQueryPlaceholder, boolean supportsGuestQueries, boolean isGuard, boolean needLocation, boolean canConnectToBusiness, boolean canBeAddedToAttachmentMenu, int activeUserCount) {
+            this.canBeEdited = canBeEdited;
+            this.canJoinGroups = canJoinGroups;
+            this.canReadAllGroupMessages = canReadAllGroupMessages;
+            this.hasMainWebApp = hasMainWebApp;
+            this.hasTopics = hasTopics;
+            this.hasTopicSidebar = hasTopicSidebar;
+            this.allowsUsersToCreateTopics = allowsUsersToCreateTopics;
+            this.canManageBots = canManageBots;
+            this.isInline = isInline;
+            this.inlineQueryPlaceholder = inlineQueryPlaceholder;
+            this.supportsGuestQueries = supportsGuestQueries;
+            this.isGuard = isGuard;
+            this.needLocation = needLocation;
+            this.canConnectToBusiness = canConnectToBusiness;
+            this.canBeAddedToAttachmentMenu = canBeAddedToAttachmentMenu;
+            this.activeUserCount = activeUserCount;
+        }
+    }
+
+    public static class Usernames extends Object {
+        public String[] activeUsernames;
+        public String[] disabledUsernames;
+        public String editableUsername;
+        public String[] collectibleUsernames;
+        public String secondaryUsername;
+
+        public Usernames() {
+        }
+
+        public Usernames(String[] activeUsernames, String[] disabledUsernames, String editableUsername, String[] collectibleUsernames, String secondaryUsername) {
+            this.activeUsernames = activeUsernames;
+            this.disabledUsernames = disabledUsernames;
+            this.editableUsername = editableUsername;
+            this.collectibleUsernames = collectibleUsernames;
+            this.secondaryUsername = secondaryUsername;
+        }
+    }
+
     public static class Venue extends Object {
+    }
+
+    public static class VerificationStatus extends Object {
     }
 
     public static class Video extends Object {
