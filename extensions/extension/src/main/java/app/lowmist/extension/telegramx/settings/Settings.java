@@ -29,6 +29,11 @@ public final class Settings {
     public static final BooleanSetting UNLOCK_RESTRICTED_CONTENT = new BooleanSetting("lowmist_unlock_restricted_content", TRUE, true);
     public static final BooleanSetting RELIABLE_FILE_SAVING = new BooleanSetting("lowmist_reliable_file_saving", TRUE);
 
+    // Privacy
+    public static final BooleanSetting HIDE_READ_RECEIPTS = new BooleanSetting("lowmist_hide_read_receipts", FALSE);
+    public static final BooleanSetting HIDE_TYPING = new BooleanSetting("lowmist_hide_typing", FALSE);
+    public static final BooleanSetting STAY_OFFLINE = new BooleanSetting("lowmist_stay_offline", FALSE, true);
+
     // Appearance
     public static final BooleanSetting MONET_THEME = new BooleanSetting("lowmist_monet_theme", FALSE, true);
     public static final BooleanSetting MONET_BLACK_BACKGROUND = new BooleanSetting("lowmist_monet_black_background", FALSE, true, parent(MONET_THEME));

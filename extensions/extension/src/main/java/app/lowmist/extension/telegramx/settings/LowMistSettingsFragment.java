@@ -47,6 +47,11 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
                 Settings.UNLOCK_RESTRICTED_CONTENT,
                 Settings.RELIABLE_FILE_SAVING
         });
+        categories.put("lowmist_category_privacy", new Setting<?>[]{
+                Settings.HIDE_READ_RECEIPTS,
+                Settings.HIDE_TYPING,
+                Settings.STAY_OFFLINE
+        });
         categories.put("lowmist_category_appearance", new Setting<?>[]{
                 Settings.MONET_THEME,
                 Settings.MONET_BLACK_BACKGROUND
