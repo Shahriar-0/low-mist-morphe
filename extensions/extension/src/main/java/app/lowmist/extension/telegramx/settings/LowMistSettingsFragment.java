@@ -57,6 +57,7 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
                 Settings.HIDE_PROXY_SPONSOR,
                 Settings.KEEP_DELETED_MESSAGES,
                 Settings.REVEAL_SPOILERS,
+                Settings.PLAY_ONE_VOICE_MESSAGE,
                 Settings.MESSAGE_SECONDS,
                 Settings.STICKER_SIZE,
                 Settings.HIDE_STICKER_TIME
