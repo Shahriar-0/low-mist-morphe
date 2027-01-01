@@ -53,6 +53,7 @@ public final class Settings {
 
     // App
     public static final BooleanSetting DISABLE_UPDATE_CHECKS = new BooleanSetting("lowmist_disable_update_checks", TRUE, true);
+    public static final BooleanSetting DISABLE_HAPTIC_FEEDBACK = new BooleanSetting("lowmist_disable_haptic_feedback", FALSE, true);
 
     // Not shown as a switch.
     public static final StringSetting CUSTOM_NAMES = new StringSetting("lowmist_custom_names", "");
