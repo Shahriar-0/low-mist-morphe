@@ -116,6 +116,12 @@ gradle-app.setting
 # Potentially copyrighted test APK
 *.apk
 
+# Downloads and the signing key of scripts/dev.ps1
+.dev/
+
+# Private key that signs the patches file
+morphe-signing.key
+
 # Ignore vscode config
 .vscode/
 
@@ -135,3 +141,4 @@ tgx/
 .kotlin/
 
 *.ps1
+!scripts/dev.ps1
