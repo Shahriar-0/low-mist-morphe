@@ -6,10 +6,10 @@ smali = "a68ae1212f"
 annotation = "1.10.0"
 gson = "2.15.0"
 animalsniffer = "2.0.1"
-gummy-bears = "0.16.0"
+gummy-bears = "0.17.0"
 junit = "4.13.2"
-json = "20250517"
-kotlinx-coroutines = "1.10.2"
+json = "20261213"
+kotlinx-coroutines = "1.11.0"
 
 [libraries]
 annotation = { module = "androidx.annotation:annotation", version.ref = "annotation" }
