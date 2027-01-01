@@ -8,7 +8,7 @@ gson = "2.15.0"
 animalsniffer = "2.0.1"
 gummy-bears = "0.16.0"
 junit = "4.13.2"
-json = "20250517"
+json = "20261213"
 kotlinx-coroutines = "1.10.2"
 
 [libraries]
