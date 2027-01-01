@@ -39,6 +39,9 @@ public final class Settings {
     public static final BooleanSetting HIDE_SCREENSHOT_NOTICE = new BooleanSetting("lowmist_hide_screenshot_notice", FALSE);
     public static final BooleanSetting HIDE_LINK_LOOKUPS = new BooleanSetting("lowmist_hide_link_lookups", FALSE);
 
+    // Notifications
+    public static final BooleanSetting IGNORE_MUTED_MENTIONS = new BooleanSetting("lowmist_ignore_muted_mentions", FALSE);
+
     // Appearance
     public static final BooleanSetting MONET_THEME = new BooleanSetting("lowmist_monet_theme", FALSE, true);
     public static final BooleanSetting MONET_BLACK_BACKGROUND = new BooleanSetting("lowmist_monet_black_background", FALSE, true, parent(MONET_THEME));

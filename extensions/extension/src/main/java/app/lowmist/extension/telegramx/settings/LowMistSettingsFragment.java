@@ -66,6 +66,9 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
                 Settings.HIDE_SCREENSHOT_NOTICE,
                 Settings.HIDE_LINK_LOOKUPS
         });
+        categories.put("lowmist_category_notifications", new Setting<?>[]{
+                Settings.IGNORE_MUTED_MENTIONS
+        });
         categories.put("lowmist_category_appearance", new Setting<?>[]{
                 Settings.MONET_THEME,
                 Settings.MONET_BLACK_BACKGROUND

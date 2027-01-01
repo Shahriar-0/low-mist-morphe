@@ -62,6 +62,7 @@ internal val settingsPatch = patch {
             "lowmist_category_hiding" to "Hiding",
             "lowmist_category_saving" to "Saving and forwarding",
             "lowmist_category_privacy" to "Privacy",
+            "lowmist_category_notifications" to "Notifications",
             "lowmist_category_appearance" to "Appearance",
             "lowmist_category_app" to "App",
             "lowmist_restart_message" to "Restart Telegram X to apply this change.",
