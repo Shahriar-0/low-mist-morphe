@@ -42,7 +42,9 @@ sent. This is how a custom name appears everywhere without a restart.
 | Ignore mentions in muted chats       | Removes the mentions from `UpdateNotificationGroup`                                         |
 | Hide similar channels and bots       | Answers the requests for them with an empty result                                          |
 | Ask before sending                   | Holds `SendMessage` while a dialog is open, and answers with an error that the app does not show |
-| My messages                          | Remembers which account opened a group. The rest uses the menu hook and a fingerprint.      |
+| My messages                          | `ChatStore` knows which account opened a group. The rest uses the menu hook and a fingerprint. |
+| Repeat message                       | Sends `ForwardMessages` to the same chat, as a copy                                         |
+| Hide "Send as" button                | Removes the sender from `UpdateNewChat` and `UpdateChatMessageSender` if it is the user     |
 
 ### Hidden people and messages
 
@@ -79,6 +81,9 @@ A channel owner sees "Restrict saving content" as turned off in the app, because
 `addMenuItem` with a class that implements `MenuItem`. The app has the ids and titles of a menu in two arrays, and the
 patch changes both before the menu is opened.
 
+`messageMenuHookPatch` does the same for the menu that opens when a message is tapped, with `addMessageMenuItem` and
+`MessageMenuItem`. "Repeat" and "Hide this person" are made with it. The item gets the message as Telegram sent it.
+
 **Hide pinned messages.** The app saves for each chat which pinned message was closed last, with a key that has
 `dismiss_pinned_` in it. The patch replaces reading this value, so each chat starts as if it was closed. "Pinned
 message" in the menu of a chat shows them again, and the extension remembers that for the chat.
@@ -110,6 +115,19 @@ method for it, so the patch takes the five calls from there and puts them into a
 
 **Disable haptic feedback.** Every call to `performHapticFeedback` goes through the extension. So does
 `setOnLongClickListener`, because Android itself vibrates after a long press unless the view turns it off.
+
+**Sticker size and time.** Changes the number of pixels that the app calculates the size of a sticker from. The time is
+drawn by one method for all messages with a bubble, which also draws the clock of an unsent message and can draw the
+reactions. So it is only skipped for a sticker that was sent and has no reactions.
+
+**Play voice messages one at a time.** When a message ends, the app looks for its place in the list and plays the next
+one. The patch says that it has no place, which is what the app gets after the last one.
+
+**Hide reaction effects.** All animations are added to one view above the app. A reaction that flies to its message has
+to be played, because the app only shows it in the message after that. The effect around it stays in one place, and that
+is how the patch knows which one to skip.
+
+**Hide folder counters.** Changes the number to 0 before the app shows it, and for 0 it shows nothing.
 
 **Disable update checks.** An official update is signed with another key, so Android cannot install it over the patched
 app.

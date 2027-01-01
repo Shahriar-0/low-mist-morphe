@@ -8,10 +8,10 @@ HushTelegram had 84 patches when this was written.
 
 | State | Features |
 |---|---|
-| Done | 24 |
-| Already part of Telegram X | 9 |
+| Done | 31 |
+| Already part of Telegram X | 10 |
 | Next | 8 |
-| Later | 23 |
+| Later | 15 |
 | Telegram X has nothing like it | 11 |
 | Not planned | 9 |
 
@@ -48,14 +48,21 @@ HushTelegram had 84 patches when this was written.
 | Suppress screenshot notification | Ghost mode > Hide screenshot notice |
 | Disable draft link previews | Ghost mode > Do not look up links |
 | Ignore mentions in muted chats | Ignore mentions in muted chats |
-| Strip link tracking | **New:** Remove link tracking, for links you open, copy or share |
-| Message times with seconds | **New:** Message times with seconds |
-| My messages | **New:** My messages, in the menu of a group |
-| Hide recommendations | **New:** Hide similar channels and bots |
-| Disable pull to archive | **New:** Hide archive. Telegram X can only collapse the row, and pulling down shows it again. |
-| Hide phone number | **New:** Hide phone number. Telegram X has it, but only testers can turn it on. |
-| Turn off haptic feedback | **New:** Disable haptic feedback |
-| Ask before sending a sticker | **New:** Ask before sending, also for GIFs, voice messages and video messages |
+| Strip link tracking | Remove link tracking, for links you open, copy or share |
+| Message times with seconds | Message times with seconds |
+| My messages | My messages, in the menu of a group |
+| Hide recommendations | Hide similar channels and bots |
+| Disable pull to archive | Hide archive. Telegram X can only collapse the row, and pulling down shows it again. |
+| Hide phone number | Hide phone number. Telegram X has it, but only testers can turn it on. |
+| Turn off haptic feedback | Disable haptic feedback |
+| Ask before sending a sticker | Ask before sending, also for GIFs, voice messages and video messages |
+| Add Repeat to the message menu | **New:** Repeat message. Not for polls, and not in channels. |
+| Change sticker size | **New:** Sticker size and time. Also for single large emoji. |
+| Hide time on stickers | **New:** Sticker size and time |
+| Play voice messages one at a time | **New:** Play voice messages one at a time, also for video messages |
+| Turn off reaction effects | **New:** Hide reaction effects. Large reactions that you send by holding one stay. |
+| Hide Send as button | **New:** Hide "Send as" button. It stays in groups where you already write as a channel. |
+| Hide folder tab counters | **New:** Hide folder counters |
 
 ## Already part of Telegram X
 
@@ -70,6 +77,7 @@ HushTelegram had 84 patches when this was written.
 | Start the camera on the rear lens | "Start with rear-facing camera", for video messages |
 | Exact numbers | Members, views and reactions are never shortened |
 | Disable chat swipe actions | The chat list has none. The ones for messages are "Swipe actions" in Themes and Chats. |
+| Hide keyboard on scroll | "Hide keyboard on chat scroll" in Themes and Chats |
 
 ## Next
 
@@ -77,17 +85,14 @@ In this order.
 
 | HushTelegram | What it does |
 |---|---|
-| Add Repeat to the message menu | Send a message to the same chat again |
-| Hide keyboard on scroll | Close the keyboard when you scroll through a chat |
-| Change sticker size | Smaller or larger stickers in chats |
-| Hide time on stickers | Only the sticker, without the time on it |
-| Play voice messages one at a time | Do not go on with the next one |
-| Turn off reaction effects | No animation over the whole chat |
-| Hide Send as button | No button to choose who you write as |
-| Hide folder tab counters | No unread numbers on the folders |
-
-Two additions to "Hide people and messages" also belong here: hiding the replies of others to hidden people, and hiding
-a person from the menu of a message.
+| Disable pull to next channel | Scrolling past the end of a channel does not open the next one |
+| Keep videos muted on volume keys | Changing the volume does not turn on the sound of a video |
+| Voice messages in the music player | The controls of the music player for voice messages |
+| Hide gallery camera tile | No camera in the list of pictures to send |
+| Gallery camera on tap | The camera there only starts when you tap it |
+| Hide channel bar buttons | No buttons at the bottom of a channel |
+| Use normal paste | Paste text without its formatting |
+| Never send an uncropped photo | A cropped photo does not contain the rest of the picture |
 
 ## Later
 
@@ -96,27 +101,22 @@ to be unnecessary for Telegram X.
 
 - Hide contacts on Telegram
 - Hide Contacts tab
-- Disable pull to next channel
-- Use normal paste
 - Text direction
-- Voice messages in the music player
-- Keep videos muted on volume keys
 - Proxy in the chat list menu
 - Folders by chat type
-- Gallery camera on tap
-- Hide gallery camera tile
 - Chat preview buttons
 - Swipe back on profiles
-- Hide channel bar buttons
 - More app icons
 - Lyrics and song dates
 - Translate with an outside service
 - Quiet contacts nag
 - Faster downloads
 - Keep captions with their photos
-- Never send an uncropped photo
 - Test server sign-in
 - Install as a separate app
+
+Hiding the replies of others to hidden people also belongs here. It is not reliable yet, because Telegram X often gets a
+reply before the message it replies to, and only then can the extension know whose message that is.
 
 ## Telegram X has nothing like it
 
