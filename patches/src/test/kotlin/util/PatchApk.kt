@@ -15,6 +15,8 @@ import kotlin.system.exitProcess
 /**
  * Applies the patches to an APK the same way as Morphe Manager, but with the validation of the patcher turned on,
  * and with each DEX file verified. Used by the Gradle task `patchApk`.
+ *
+ * Without names it applies the patches that are selected by default, or every one if it applies them separately.
  */
 fun main(args: Array<String>) {
     val (bundle, apk, output, keyStore) = args.take(4).map(::File)
@@ -28,7 +30,9 @@ fun main(args: Array<String>) {
     require(unknown.isEmpty()) {
         "Unknown patches: $unknown. Use one or more of: ${allPatches.map { it.name }.sortedBy { it }}"
     }
-    val patches = allPatches.filter { names.isEmpty() || it.name in names }.sortedBy { it.name }.toSet()
+    val patches = allPatches
+        .filter { if (names.isEmpty()) it.default || separately else it.name in names }
+        .sortedBy { it.name }.toSet()
     output.mkdirs()
 
     val failed = if (separately) {
