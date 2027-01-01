@@ -144,6 +144,11 @@ tasks {
         reports.csv.outputLocation = layout.buildDirectory.file("reports/animalsniffer/patches.csv")
     }
 
+    test {
+        // The test sources only have the code of the patchApk task. Without this 'build' fails, and so does a release.
+        failOnNoDiscoveredTests = false
+    }
+
     check {
         dependsOn(checkAndroidApi)
     }
