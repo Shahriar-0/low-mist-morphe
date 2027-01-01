@@ -14,6 +14,9 @@ public class TdApi {
     public static class AlternativeVideo extends Object {
     }
 
+    public static class AnimatedEmoji extends Object {
+    }
+
     public static class Animation extends Object {
         public int duration;
         public int width;
@@ -1422,6 +1425,19 @@ public class TdApi {
             this.replyMarkup = replyMarkup;
             this.ephemeralMessageId = ephemeralMessageId;
             this.chatInstance = chatInstance;
+        }
+    }
+
+    public static class MessageAnimatedEmoji extends MessageContent {
+        public AnimatedEmoji animatedEmoji;
+        public String emoji;
+
+        public MessageAnimatedEmoji() {
+        }
+
+        public MessageAnimatedEmoji(AnimatedEmoji animatedEmoji, String emoji) {
+            this.animatedEmoji = animatedEmoji;
+            this.emoji = emoji;
         }
     }
 

@@ -82,6 +82,7 @@ MessageSourceMessageThreadHistory
 MessageSourceForumTopicHistory
 MessageSourceDirectMessagesChatTopicHistory
 MessagePoll
+MessageAnimatedEmoji
 Poll
 MessageChatUpgradeTo
 MessageSenderUser
