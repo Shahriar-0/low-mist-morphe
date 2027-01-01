@@ -1,3 +1,10 @@
+## [1.1.3](https://github.com/Shahriar-0/low-mist-morphe/compare/v1.1.2...v1.1.3) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* **build:** restore semantic-release v25 compatibility ([ada04f9](https://github.com/Shahriar-0/low-mist-morphe/commit/ada04f94ae97674d6e0f9afacd1fe235282d71b3))
+* publish Low Mist bundle identity ([0411713](https://github.com/Shahriar-0/low-mist-morphe/commit/0411713d7605f7473f365d4e9f2884efae3d82f6))
+
 ## [1.1.2](https://github.com/Shahriar-0/low-mist-morphe/compare/v1.1.1...v1.1.2) (2026-11-30)
 
 ### 🐛 Bug Fixes
