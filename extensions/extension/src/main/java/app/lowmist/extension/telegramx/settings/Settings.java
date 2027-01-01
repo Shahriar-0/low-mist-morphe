@@ -6,6 +6,7 @@ import static java.lang.Boolean.TRUE;
 import static app.morphe.extension.shared.settings.Setting.parent;
 
 import app.morphe.extension.shared.settings.BooleanSetting;
+import app.morphe.extension.shared.settings.StringSetting;
 
 /**
  * The settings of all patches. The texts are declared by the patch that uses the setting.
@@ -20,6 +21,7 @@ public final class Settings {
     public static final BooleanSetting HIDE_SPONSORED_MESSAGES = new BooleanSetting("lowmist_hide_sponsored_messages", TRUE);
     public static final BooleanSetting HIDE_PROXY_SPONSOR = new BooleanSetting("lowmist_hide_proxy_sponsor", TRUE, true);
     public static final BooleanSetting HIDE_BIRTHDAY_SUGGESTION = new BooleanSetting("lowmist_hide_birthday_suggestion", TRUE, true);
+    public static final BooleanSetting HIDE_PINNED_MESSAGES = new BooleanSetting("lowmist_hide_pinned_messages", FALSE);
 
     // Saving
     public static final BooleanSetting UNLOCK_RESTRICTED_CONTENT = new BooleanSetting("lowmist_unlock_restricted_content", TRUE, true);
@@ -28,6 +30,9 @@ public final class Settings {
     // Appearance
     public static final BooleanSetting MONET_THEME = new BooleanSetting("lowmist_monet_theme", FALSE, true);
     public static final BooleanSetting MONET_BLACK_BACKGROUND = new BooleanSetting("lowmist_monet_black_background", FALSE, true, parent(MONET_THEME));
+
+    // Not shown as a switch.
+    public static final StringSetting OPENED_PINNED_MESSAGES = new StringSetting("lowmist_opened_pinned_messages", "", false, false);
 
     private Settings() {
     }
