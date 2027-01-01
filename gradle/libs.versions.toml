@@ -9,7 +9,7 @@ animalsniffer = "2.0.1"
 gummy-bears = "0.16.0"
 junit = "4.13.2"
 json = "20261213"
-kotlinx-coroutines = "1.10.2"
+kotlinx-coroutines = "1.11.0"
 
 [libraries]
 annotation = { module = "androidx.annotation:annotation", version.ref = "annotation" }
