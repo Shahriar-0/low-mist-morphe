@@ -25,6 +25,7 @@ import java.util.Map;
 import app.lowmist.extension.telegramx.hiding.HiddenPeopleActivity;
 import app.lowmist.extension.telegramx.hiding.HiddenWords;
 import app.lowmist.extension.telegramx.names.CustomNamesActivity;
+import app.lowmist.extension.telegramx.stickers.StickerAppearancePatch;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
@@ -56,7 +57,9 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
                 Settings.HIDE_PROXY_SPONSOR,
                 Settings.KEEP_DELETED_MESSAGES,
                 Settings.REVEAL_SPOILERS,
-                Settings.MESSAGE_SECONDS
+                Settings.MESSAGE_SECONDS,
+                Settings.STICKER_SIZE,
+                Settings.HIDE_STICKER_TIME
         });
         categories.put("lowmist_category_hiding", new Setting<?>[]{
                 Settings.HIDE_BLOCKED_PEOPLE,
@@ -144,6 +147,8 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
             preference.setIntent(new Intent(context, HiddenPeopleActivity.class));
         } else if (setting == Settings.HIDDEN_WORDS) {
             setOnClick(preference, this::showHiddenWordsDialog);
+        } else if (setting == Settings.STICKER_SIZE) {
+            setOnClick(preference, this::showStickerSizeDialog);
         }
         return preference;
     }
@@ -191,6 +196,27 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(android.R.string.ok,
                         (dialog, button) -> HiddenWords.set(input.getText().toString()))
+                .show();
+    }
+
+    private void showStickerSizeDialog() {
+        int[] sizes = StickerAppearancePatch.SIZES;
+        String[] names = new String[sizes.length];
+        int selected = -1;
+        for (int i = 0; i < sizes.length; i++) {
+            names[i] = sizes[i] + " %";
+            if (sizes[i] == Settings.STICKER_SIZE.get()) selected = i;
+        }
+
+        new AlertDialog.Builder(getActivity())
+                .setTitle(ResourceUtils.getString("lowmist_sticker_size_title"))
+                .setSingleChoiceItems(names, selected, (dialog, index) -> {
+                    dialog.dismiss();
+                    if (sizes[index] == Settings.STICKER_SIZE.get()) return;
+                    Settings.STICKER_SIZE.save(sizes[index]);
+                    showRestartDialog();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }
 

@@ -1537,6 +1537,20 @@ public class TdApi {
     }
 
     public static class MessageInteractionInfo extends Object {
+        public int viewCount;
+        public int forwardCount;
+        public MessageReplyInfo replyInfo;
+        public MessageReactions reactions;
+
+        public MessageInteractionInfo() {
+        }
+
+        public MessageInteractionInfo(int viewCount, int forwardCount, MessageReplyInfo replyInfo, MessageReactions reactions) {
+            this.viewCount = viewCount;
+            this.forwardCount = forwardCount;
+            this.replyInfo = replyInfo;
+            this.reactions = reactions;
+        }
     }
 
     public static class MessageLocation extends MessageContent {
@@ -1691,6 +1705,26 @@ public class TdApi {
             this.hasProtectedContentByCurrentUser = hasProtectedContentByCurrentUser;
             this.hasProtectedContentByOtherUser = hasProtectedContentByOtherUser;
             this.needShowStatistics = needShowStatistics;
+        }
+    }
+
+    public static class MessageReaction extends Object {
+    }
+
+    public static class MessageReactions extends Object {
+        public MessageReaction[] reactions;
+        public boolean areTags;
+        public PaidReactor[] paidReactors;
+        public boolean canGetAddedReactions;
+
+        public MessageReactions() {
+        }
+
+        public MessageReactions(MessageReaction[] reactions, boolean areTags, PaidReactor[] paidReactors, boolean canGetAddedReactions) {
+            this.reactions = reactions;
+            this.areTags = areTags;
+            this.paidReactors = paidReactors;
+            this.canGetAddedReactions = canGetAddedReactions;
         }
     }
 
@@ -2077,6 +2111,9 @@ public class TdApi {
     }
 
     public static class PaidMedia extends Object {
+    }
+
+    public static class PaidReactor extends Object {
     }
 
     public static class Photo extends Object {

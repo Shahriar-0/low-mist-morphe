@@ -6,6 +6,7 @@ import static java.lang.Boolean.TRUE;
 import static app.morphe.extension.shared.settings.Setting.parent;
 
 import app.morphe.extension.shared.settings.BooleanSetting;
+import app.morphe.extension.shared.settings.IntegerSetting;
 import app.morphe.extension.shared.settings.StringSetting;
 
 /**
@@ -27,6 +28,8 @@ public final class Settings {
     public static final BooleanSetting KEEP_DELETED_MESSAGES = new BooleanSetting("lowmist_keep_deleted_messages", FALSE);
     public static final BooleanSetting REVEAL_SPOILERS = new BooleanSetting("lowmist_reveal_spoilers", FALSE, true);
     public static final BooleanSetting MESSAGE_SECONDS = new BooleanSetting("lowmist_message_seconds", FALSE, true);
+    public static final IntegerSetting STICKER_SIZE = new IntegerSetting("lowmist_sticker_size", 100, true);
+    public static final BooleanSetting HIDE_STICKER_TIME = new BooleanSetting("lowmist_hide_sticker_time", FALSE);
 
     // Hiding
     public static final BooleanSetting HIDE_BLOCKED_PEOPLE = new BooleanSetting("lowmist_hide_blocked_people", TRUE, true);
