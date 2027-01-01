@@ -32,6 +32,7 @@ public final class Settings {
     public static final BooleanSetting MONET_BLACK_BACKGROUND = new BooleanSetting("lowmist_monet_black_background", FALSE, true, parent(MONET_THEME));
 
     // Not shown as a switch.
+    public static final StringSetting CUSTOM_NAMES = new StringSetting("lowmist_custom_names", "");
     public static final StringSetting OPENED_PINNED_MESSAGES = new StringSetting("lowmist_opened_pinned_messages", "", false, false);
 
     private Settings() {

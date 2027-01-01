@@ -74,7 +74,8 @@ internal val settingsPatch = patch {
         resourceXml("AndroidManifest.xml").use { manifest ->
             val application = manifest.root.elements("application").first()
             listOf(
-                "settings.LowMistSettingsActivity"
+                "settings.LowMistSettingsActivity",
+                "names.CustomNamesActivity"
             ).forEach { name ->
                 application.appendChild("activity") {
                     setAttribute("android:name", EXTENSION_PACKAGE.drop(1).replace('/', '.') + ".$name")

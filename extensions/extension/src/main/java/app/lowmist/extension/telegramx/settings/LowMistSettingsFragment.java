@@ -2,6 +2,7 @@ package app.lowmist.extension.telegramx.settings;
 
 import android.app.AlertDialog;
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.preference.Preference;
 import android.preference.PreferenceCategory;
@@ -15,6 +16,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import app.lowmist.extension.telegramx.names.CustomNamesActivity;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
@@ -33,6 +35,7 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
     private static Map<String, Setting<?>[]> getCategories() {
         Map<String, Setting<?>[]> categories = new LinkedHashMap<>();
         categories.put("lowmist_category_chats", new Setting<?>[]{
+                Settings.CUSTOM_NAMES,
                 Settings.HIDE_PINNED_MESSAGES,
                 Settings.HIDE_BIRTHDAY_SUGGESTION,
                 Settings.HIDE_SPONSORED_MESSAGES,
@@ -90,6 +93,10 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
         preference.setPersistent(false);
         preference.setTitle(ResourceUtils.getString(setting.key + "_title"));
         preference.setSummary(ResourceUtils.getString(setting.key + "_summary"));
+
+        if (setting == Settings.CUSTOM_NAMES) {
+            preference.setIntent(new Intent(context, CustomNamesActivity.class));
+        }
         return preference;
     }
 
