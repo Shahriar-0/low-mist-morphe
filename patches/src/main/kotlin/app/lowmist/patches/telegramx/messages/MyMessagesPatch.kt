@@ -6,7 +6,6 @@ import app.lowmist.patches.telegramx.misc.menu.menuHookPatch
 import app.lowmist.patches.telegramx.misc.settings.addId
 import app.lowmist.patches.telegramx.misc.settings.addStrings
 import app.lowmist.patches.telegramx.misc.settings.settingsPatch
-import app.lowmist.patches.telegramx.misc.tdlib.addTdlibInterceptor
 import app.lowmist.patches.telegramx.misc.tdlib.tdlibHookPatch
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
@@ -31,7 +30,6 @@ val myMessagesPatch = patch(
     execute {
         addId("lowmist_my_messages")
         addStrings("lowmist_my_messages" to "My messages")
-        addTdlibInterceptor(MY_MESSAGES_EXTENSION_CLASS)
         addMenuItem(MY_MESSAGES_EXTENSION_CLASS)
 
         val (_, header, openSearch, setSender, setOnlyFound, getText, search) =

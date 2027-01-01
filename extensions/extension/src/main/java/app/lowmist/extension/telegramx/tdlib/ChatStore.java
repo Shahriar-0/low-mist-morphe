@@ -31,6 +31,16 @@ public final class ChatStore implements TdlibInterceptor {
 
     private static final Map<Integer, Map<Long, ChatInfo>> chatsOfClients = new ConcurrentHashMap<>();
 
+    /**
+     * Chat with the account that opened it last. More than one account can have the same chat.
+     */
+    private static final Map<Long, Integer> openedBy = new ConcurrentHashMap<>();
+
+    @Override
+    public void onRequest(TdlibRequest request) {
+        if (request.function instanceof TdApi.OpenChat open) openedBy.put(open.chatId, request.clientId);
+    }
+
     @Override
     public boolean onUpdate(int clientId, TdApi.Object update) {
         if (update instanceof TdApi.UpdateNewChat newChat) {
@@ -69,6 +79,14 @@ public final class ChatStore implements TdlibInterceptor {
     public static boolean isChannel(int clientId, long chatId) {
         ChatInfo chat = get(clientId, chatId);
         return chat != null && chat.isChannel;
+    }
+
+    /**
+     * @return The account that shows the chat, or null if the chat was never opened.
+     */
+    @Nullable
+    public static Integer getClientOfOpenChat(long chatId) {
+        return openedBy.get(chatId);
     }
 
     /**

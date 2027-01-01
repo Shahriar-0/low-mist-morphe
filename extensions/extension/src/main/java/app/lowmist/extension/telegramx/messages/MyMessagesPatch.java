@@ -6,14 +6,9 @@ import androidx.annotation.Nullable;
 
 import org.drinkless.tdlib.TdApi;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-
 import app.lowmist.extension.telegramx.menu.MenuItem;
 import app.lowmist.extension.telegramx.tdlib.ChatIds;
 import app.lowmist.extension.telegramx.tdlib.ChatStore;
-import app.lowmist.extension.telegramx.tdlib.TdlibInterceptor;
-import app.lowmist.extension.telegramx.tdlib.TdlibRequest;
 import app.lowmist.extension.telegramx.tdlib.UserStore;
 import app.morphe.extension.shared.ResourceUtils;
 
@@ -22,17 +17,7 @@ import app.morphe.extension.shared.ResourceUtils;
  * same for the user from the menu of the group.
  */
 @SuppressWarnings("unused")
-public final class MyMessagesPatch implements MenuItem, TdlibInterceptor {
-
-    /**
-     * Chat with the account that opened it last. More than one account can be in the same group.
-     */
-    private static final Map<Long, Integer> openedBy = new ConcurrentHashMap<>();
-
-    @Override
-    public void onRequest(TdlibRequest request) {
-        if (request.function instanceof TdApi.OpenChat open) openedBy.put(open.chatId, request.clientId);
-    }
+public final class MyMessagesPatch implements MenuItem {
 
     @Override
     public String getIdName() {
@@ -54,7 +39,7 @@ public final class MyMessagesPatch implements MenuItem, TdlibInterceptor {
      * @return The id of the user in this group, or 0 if it's no group.
      */
     static long getOwnId(long chatId) {
-        Integer clientId = openedBy.get(chatId);
+        Integer clientId = ChatStore.getClientOfOpenChat(chatId);
         if (clientId == null || !ChatIds.isGroupOrChannel(chatId) || ChatStore.isChannel(clientId, chatId)) return 0;
         return UserStore.getOwnId(clientId);
     }
