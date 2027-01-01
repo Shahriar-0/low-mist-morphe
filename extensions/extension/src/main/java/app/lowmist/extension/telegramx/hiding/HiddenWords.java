@@ -41,6 +41,10 @@ public final class HiddenWords {
         return parsed;
     }
 
+    static boolean hasWords() {
+        return !words.isEmpty();
+    }
+
     static boolean isHidden(TdApi.MessageContent content) {
         List<String> currentWords = words;
         if (currentWords.isEmpty()) return false;

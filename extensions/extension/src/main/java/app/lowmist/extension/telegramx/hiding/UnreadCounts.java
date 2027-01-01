@@ -34,20 +34,20 @@ final class UnreadCounts {
     /**
      * Saves the counts and changes the update.
      */
-    void onUpdate(TdApi.UpdateUnreadMessageCount update, Collection<ChatState> chatStates) {
+    void onUpdate(TdApi.UpdateUnreadMessageCount update, Collection<ChatState> hiddenChats) {
         String key = getKey(update.chatList);
         messages.put(key, copy(update));
 
-        TdApi.UpdateUnreadMessageCount removed = countMessages(update.chatList, chatStates);
+        TdApi.UpdateUnreadMessageCount removed = countMessages(update.chatList, hiddenChats);
         removedMessages.put(key, removed);
         subtract(update, removed);
     }
 
-    void onUpdate(TdApi.UpdateUnreadChatCount update, Collection<ChatState> chatStates) {
+    void onUpdate(TdApi.UpdateUnreadChatCount update, Collection<ChatState> hiddenChats) {
         String key = getKey(update.chatList);
         chats.put(key, copy(update));
 
-        TdApi.UpdateUnreadChatCount removed = countChats(update.chatList, chatStates);
+        TdApi.UpdateUnreadChatCount removed = countChats(update.chatList, hiddenChats);
         removedChats.put(key, removed);
         subtract(update, removed);
     }
@@ -55,11 +55,11 @@ final class UnreadCounts {
     /**
      * Updates the badges of the app after something about a hidden chat changed.
      */
-    void refresh(int clientId, Collection<ChatState> chatStates) {
+    void refresh(int clientId, Collection<ChatState> hiddenChats) {
         for (Map.Entry<String, TdApi.UpdateUnreadMessageCount> entry : messages.entrySet()) {
             TdApi.UpdateUnreadMessageCount before = removedMessages.get(entry.getKey());
             TdApi.UpdateUnreadMessageCount update = copy(entry.getValue());
-            TdApi.UpdateUnreadMessageCount removed = countMessages(update.chatList, chatStates);
+            TdApi.UpdateUnreadMessageCount removed = countMessages(update.chatList, hiddenChats);
             if (before.unreadCount != removed.unreadCount || before.unreadUnmutedCount != removed.unreadUnmutedCount) {
                 removedMessages.put(entry.getKey(), removed);
                 subtract(update, removed);
@@ -69,7 +69,7 @@ final class UnreadCounts {
         for (Map.Entry<String, TdApi.UpdateUnreadChatCount> entry : chats.entrySet()) {
             TdApi.UpdateUnreadChatCount before = removedChats.get(entry.getKey());
             TdApi.UpdateUnreadChatCount update = copy(entry.getValue());
-            TdApi.UpdateUnreadChatCount removed = countChats(update.chatList, chatStates);
+            TdApi.UpdateUnreadChatCount removed = countChats(update.chatList, hiddenChats);
             if (before.totalCount != removed.totalCount
                     || before.unreadCount != removed.unreadCount
                     || before.unreadUnmutedCount != removed.unreadUnmutedCount
@@ -82,20 +82,22 @@ final class UnreadCounts {
         }
     }
 
-    private TdApi.UpdateUnreadMessageCount countMessages(TdApi.ChatList list, Collection<ChatState> chatStates) {
+    private TdApi.UpdateUnreadMessageCount countMessages(TdApi.ChatList list, Collection<ChatState> hiddenChats) {
         TdApi.UpdateUnreadMessageCount count = new TdApi.UpdateUnreadMessageCount(list, 0, 0);
-        for (ChatState chat : chatStates) {
-            if (!chat.isHidden || !chat.positions.containsKey(getKey(list))) continue;
+        String key = getKey(list);
+        for (ChatState chat : hiddenChats) {
+            if (!chat.positions.containsKey(key)) continue;
             count.unreadCount += chat.unreadCount;
             if (!isMuted(chat)) count.unreadUnmutedCount += chat.unreadCount;
         }
         return count;
     }
 
-    private TdApi.UpdateUnreadChatCount countChats(TdApi.ChatList list, Collection<ChatState> chatStates) {
+    private TdApi.UpdateUnreadChatCount countChats(TdApi.ChatList list, Collection<ChatState> hiddenChats) {
         TdApi.UpdateUnreadChatCount count = new TdApi.UpdateUnreadChatCount(list, 0, 0, 0, 0, 0);
-        for (ChatState chat : chatStates) {
-            if (!chat.isHidden || !chat.positions.containsKey(getKey(list))) continue;
+        String key = getKey(list);
+        for (ChatState chat : hiddenChats) {
+            if (!chat.positions.containsKey(key)) continue;
             count.totalCount++;
             if (chat.unreadCount == 0 && !chat.isMarkedAsUnread) continue;
 

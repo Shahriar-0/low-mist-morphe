@@ -55,8 +55,10 @@ final class MessageFilter {
      * @return The same array if nothing is hidden.
      */
     static TdApi.Message[] removeHidden(int clientId, TdApi.Message[] messages) {
-        // The message with the text can be after others of the same album.
-        for (TdApi.Message message : messages) isHidden(clientId, message);
+        if (HiddenWords.hasWords()) {
+            // The message with the text can be after others of the same album.
+            for (TdApi.Message message : messages) isHidden(clientId, message);
+        }
 
         List<TdApi.Message> visible = new ArrayList<>(messages.length);
         for (TdApi.Message message : messages) {

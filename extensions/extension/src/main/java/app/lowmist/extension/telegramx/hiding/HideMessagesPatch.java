@@ -37,6 +37,10 @@ public final class HideMessagesPatch implements TdlibInterceptor {
     private static final class Account {
         final int clientId;
         final Map<Long, ChatState> chats = new HashMap<>();
+        /**
+         * Only the ones that are hidden. There are few of them, but the unread badges change all the time.
+         */
+        private final Map<Long, ChatState> hiddenChats = new HashMap<>();
         final UnreadCounts unreadCounts = new UnreadCounts();
         final HiddenNotifications notifications;
 
@@ -45,8 +49,17 @@ public final class HideMessagesPatch implements TdlibInterceptor {
             this.notifications = new HiddenNotifications(clientId);
         }
 
+        void setHidden(ChatState chat, boolean isHidden) {
+            chat.isHidden = isHidden;
+            if (isHidden) {
+                hiddenChats.put(chat.id, chat);
+            } else {
+                hiddenChats.remove(chat.id);
+            }
+        }
+
         void refreshUnreadCounts() {
-            unreadCounts.refresh(clientId, chats.values());
+            unreadCounts.refresh(clientId, hiddenChats.values());
         }
     }
 
@@ -116,9 +129,9 @@ public final class HideMessagesPatch implements TdlibInterceptor {
         } else if (update instanceof TdApi.UpdateDeleteMessages deleted) {
             if (deleted.isPermanent) onMessagesDeleted(account, deleted);
         } else if (update instanceof TdApi.UpdateUnreadMessageCount count) {
-            account.unreadCounts.onUpdate(count, account.chats.values());
+            account.unreadCounts.onUpdate(count, account.hiddenChats.values());
         } else if (update instanceof TdApi.UpdateUnreadChatCount count) {
-            account.unreadCounts.onUpdate(count, account.chats.values());
+            account.unreadCounts.onUpdate(count, account.hiddenChats.values());
         } else if (update instanceof TdApi.UpdateChatIsMarkedAsUnread marked) {
             ChatState chat = account.chats.get(marked.chatId);
             if (chat != null) {
@@ -162,7 +175,7 @@ public final class HideMessagesPatch implements TdlibInterceptor {
         // Before the app is given anything of the chat, so there is nothing to refresh.
         BlockedPeople.set(account.clientId, senderId, chat.blockList instanceof TdApi.BlockListMain);
 
-        state.isHidden = state.userId != 0 && HiddenPeople.isHidden(account.clientId, state.userId);
+        account.setHidden(state, state.userId != 0 && HiddenPeople.isHidden(account.clientId, state.userId));
         if (state.isHidden) chat.positions = state.getShownPositions();
         chat.lastMessage = getShownMessage(account, state);
     }
@@ -423,7 +436,7 @@ public final class HideMessagesPatch implements TdlibInterceptor {
         boolean isHidden = chat.userId != 0 && HiddenPeople.isHidden(account.clientId, chat.userId);
         if (chat.isHidden == isHidden) return;
 
-        chat.isHidden = isHidden;
+        account.setHidden(chat, isHidden);
         for (TdApi.ChatPosition position : chat.positions.values()) {
             TdlibHook.injectUpdate(account.clientId, new TdApi.UpdateChatPosition(
                     chat.id, isHidden ? new TdApi.ChatPosition(position.list, 0, false, null) : position));
