@@ -822,6 +822,76 @@ public class TdApi {
         }
     }
 
+    public abstract static class InlineQueryResult extends Object {
+    }
+
+    public static class InlineQueryResultAnimation extends InlineQueryResult {
+        public String id;
+        public Animation animation;
+        public String title;
+
+        public InlineQueryResultAnimation() {
+        }
+
+        public InlineQueryResultAnimation(String id, Animation animation, String title) {
+            this.id = id;
+            this.animation = animation;
+            this.title = title;
+        }
+    }
+
+    public static class InlineQueryResultArticle extends InlineQueryResult {
+        public String id;
+        public String url;
+        public String title;
+        public String description;
+        public Thumbnail thumbnail;
+
+        public InlineQueryResultArticle() {
+        }
+
+        public InlineQueryResultArticle(String id, String url, String title, String description, Thumbnail thumbnail) {
+            this.id = id;
+            this.url = url;
+            this.title = title;
+            this.description = description;
+            this.thumbnail = thumbnail;
+        }
+    }
+
+    public static class InlineQueryResultSticker extends InlineQueryResult {
+        public String id;
+        public Sticker sticker;
+
+        public InlineQueryResultSticker() {
+        }
+
+        public InlineQueryResultSticker(String id, Sticker sticker) {
+            this.id = id;
+            this.sticker = sticker;
+        }
+    }
+
+    public static class InlineQueryResults extends Object {
+        public long inlineQueryId;
+        public InlineQueryResultsButton button;
+        public InlineQueryResult[] results;
+        public String nextOffset;
+
+        public InlineQueryResults() {
+        }
+
+        public InlineQueryResults(long inlineQueryId, InlineQueryResultsButton button, InlineQueryResult[] results, String nextOffset) {
+            this.inlineQueryId = inlineQueryId;
+            this.button = button;
+            this.results = results;
+            this.nextOffset = nextOffset;
+        }
+    }
+
+    public static class InlineQueryResultsButton extends Object {
+    }
+
     public static class InputAnimation extends Object {
         public InputFile animation;
         public InputThumbnail thumbnail;
@@ -2217,6 +2287,29 @@ public class TdApi {
             this.topicId = topicId;
             this.businessConnectionId = businessConnectionId;
             this.action = action;
+        }
+    }
+
+    public static class SendInlineQueryResultMessage extends Function<Message> {
+        public long chatId;
+        public MessageTopic topicId;
+        public InputMessageReplyTo replyTo;
+        public MessageSendOptions options;
+        public long queryId;
+        public String resultId;
+        public boolean hideViaBot;
+
+        public SendInlineQueryResultMessage() {
+        }
+
+        public SendInlineQueryResultMessage(long chatId, MessageTopic topicId, InputMessageReplyTo replyTo, MessageSendOptions options, long queryId, String resultId, boolean hideViaBot) {
+            this.chatId = chatId;
+            this.topicId = topicId;
+            this.replyTo = replyTo;
+            this.options = options;
+            this.queryId = queryId;
+            this.resultId = resultId;
+            this.hideViaBot = hideViaBot;
         }
     }
 

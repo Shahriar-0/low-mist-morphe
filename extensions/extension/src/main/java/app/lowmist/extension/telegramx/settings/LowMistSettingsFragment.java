@@ -63,6 +63,10 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
                 Settings.HIDDEN_PEOPLE,
                 Settings.HIDDEN_WORDS
         });
+        categories.put("lowmist_category_sending", new Setting<?>[]{
+                Settings.CONFIRM_STICKERS,
+                Settings.CONFIRM_RECORDINGS
+        });
         categories.put("lowmist_category_saving", new Setting<?>[]{
                 Settings.UNLOCK_RESTRICTED_CONTENT,
                 Settings.RELIABLE_FILE_SAVING

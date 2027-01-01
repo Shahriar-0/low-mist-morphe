@@ -60,6 +60,7 @@ internal val settingsPatch = patch {
             "lowmist_settings_title" to "Low Mist",
             "lowmist_category_chats" to "Chats",
             "lowmist_category_hiding" to "Hiding",
+            "lowmist_category_sending" to "Sending",
             "lowmist_category_saving" to "Saving and forwarding",
             "lowmist_category_privacy" to "Privacy",
             "lowmist_category_notifications" to "Notifications",

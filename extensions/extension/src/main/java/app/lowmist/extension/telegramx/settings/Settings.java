@@ -31,6 +31,10 @@ public final class Settings {
     // Hiding
     public static final BooleanSetting HIDE_BLOCKED_PEOPLE = new BooleanSetting("lowmist_hide_blocked_people", TRUE, true);
 
+    // Sending
+    public static final BooleanSetting CONFIRM_STICKERS = new BooleanSetting("lowmist_confirm_stickers", FALSE);
+    public static final BooleanSetting CONFIRM_RECORDINGS = new BooleanSetting("lowmist_confirm_recordings", FALSE);
+
     // Saving
     public static final BooleanSetting UNLOCK_RESTRICTED_CONTENT = new BooleanSetting("lowmist_unlock_restricted_content", TRUE, true);
     public static final BooleanSetting RELIABLE_FILE_SAVING = new BooleanSetting("lowmist_reliable_file_saving", TRUE);

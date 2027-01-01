@@ -11,6 +11,10 @@ FoundMessages
 FoundChatMessages
 MessageThreadInfo
 MessageProperties
+InlineQueryResults
+InlineQueryResultAnimation
+InlineQueryResultSticker
+InlineQueryResultArticle
 SponsoredMessages
 SponsoredChats
 VideoMessageAdvertisements
@@ -185,6 +189,7 @@ SetMessageSenderBlockList
 OpenChat
 CloseChat
 GetLinkPreview
+SendInlineQueryResultMessage
 GetChatSimilarChats
 GetChatSimilarChatCount
 GetBotSimilarBots
