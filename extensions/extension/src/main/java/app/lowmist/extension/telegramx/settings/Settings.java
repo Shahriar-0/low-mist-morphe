@@ -21,6 +21,9 @@ public final class Settings {
     public static final BooleanSetting HIDE_PROXY_SPONSOR = new BooleanSetting("lowmist_hide_proxy_sponsor", TRUE, true);
     public static final BooleanSetting HIDE_BIRTHDAY_SUGGESTION = new BooleanSetting("lowmist_hide_birthday_suggestion", TRUE, true);
 
+    // Saving
+    public static final BooleanSetting RELIABLE_FILE_SAVING = new BooleanSetting("lowmist_reliable_file_saving", TRUE);
+
     // Appearance
     public static final BooleanSetting MONET_THEME = new BooleanSetting("lowmist_monet_theme", FALSE, true);
     public static final BooleanSetting MONET_BLACK_BACKGROUND = new BooleanSetting("lowmist_monet_black_background", FALSE, true, parent(MONET_THEME));
