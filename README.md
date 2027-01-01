@@ -33,12 +33,17 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 
 <!-- PATCHES_END -->
 
+Open **Low Mist** in the settings of Telegram X to turn features on and off.
+
 ### 🛠️ Building locally
 
 - Run `./gradlew buildAndroid`
 - The built patches .mpp file is found in `patches/build/libs/patches-*.mpp`
 - Patch the mpp file using [Morphe-Desktop](https://github.com/MorpheApp/morphe-desktop)
   like any other patch bundle.
+
+On Windows, `scripts/dev.ps1` does all of this, and can also patch and install the app.
+See [Development](docs/development.md), and [How the Telegram X patches work](docs/telegram-x.md).
 
 See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation) for more information.
 
