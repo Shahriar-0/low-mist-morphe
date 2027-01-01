@@ -24,7 +24,6 @@ public final class Settings {
     public static final BooleanSetting HIDE_BIRTHDAY_SUGGESTION = new BooleanSetting("lowmist_hide_birthday_suggestion", TRUE, true);
     public static final BooleanSetting HIDE_SIMILAR_CHATS = new BooleanSetting("lowmist_hide_similar_chats", FALSE);
     public static final BooleanSetting HIDE_PINNED_MESSAGES = new BooleanSetting("lowmist_hide_pinned_messages", FALSE);
-    public static final BooleanSetting HIDE_ARCHIVE_ROW = new BooleanSetting("lowmist_hide_archive_row", FALSE, true);
     public static final BooleanSetting HIDE_FOLDER_COUNTERS = new BooleanSetting("lowmist_hide_folder_counters", FALSE, true);
     public static final BooleanSetting KEEP_DELETED_MESSAGES = new BooleanSetting("lowmist_keep_deleted_messages", FALSE);
     public static final BooleanSetting REVEAL_SPOILERS = new BooleanSetting("lowmist_reveal_spoilers", FALSE, true);
@@ -35,6 +34,15 @@ public final class Settings {
     public static final BooleanSetting MESSAGE_SECONDS = new BooleanSetting("lowmist_message_seconds", FALSE, true);
     public static final IntegerSetting STICKER_SIZE = new IntegerSetting("lowmist_sticker_size", 100, true);
     public static final BooleanSetting HIDE_STICKER_TIME = new BooleanSetting("lowmist_hide_sticker_time", FALSE);
+
+    // Archive
+    public static final BooleanSetting HIDE_ARCHIVE_ROW = new BooleanSetting("lowmist_hide_archive_row", FALSE, true);
+    public static final BooleanSetting KEEP_ARCHIVED = new BooleanSetting("lowmist_keep_archived", FALSE, true);
+    public static final BooleanSetting ARCHIVE_CONTACTS = new BooleanSetting("lowmist_archive_contacts", FALSE);
+    public static final BooleanSetting ARCHIVE_NON_CONTACTS = new BooleanSetting("lowmist_archive_non_contacts", FALSE);
+    public static final BooleanSetting ARCHIVE_BOTS = new BooleanSetting("lowmist_archive_bots", FALSE);
+    public static final BooleanSetting ARCHIVE_GROUPS = new BooleanSetting("lowmist_archive_groups", FALSE);
+    public static final BooleanSetting ARCHIVE_CHANNELS = new BooleanSetting("lowmist_archive_channels", FALSE);
 
     // Hiding
     public static final BooleanSetting HIDE_BLOCKED_PEOPLE = new BooleanSetting("lowmist_hide_blocked_people", TRUE, true);
@@ -69,6 +77,7 @@ public final class Settings {
 
     // Not shown as a switch.
     public static final StringSetting CUSTOM_NAMES = new StringSetting("lowmist_custom_names", "");
+    public static final StringSetting ARCHIVE_CHOICES = new StringSetting("lowmist_archive_choices", "");
     public static final StringSetting HIDDEN_PEOPLE = new StringSetting("lowmist_hidden_people", "");
     public static final StringSetting HIDDEN_WORDS = new StringSetting("lowmist_hidden_words", "");
 

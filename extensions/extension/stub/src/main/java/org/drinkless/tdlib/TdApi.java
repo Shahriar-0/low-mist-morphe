@@ -11,6 +11,19 @@ public class TdApi {
     public static class ActiveStoryState extends Object {
     }
 
+    public static class AddChatToList extends Function<Ok> {
+        public long chatId;
+        public ChatList chatList;
+
+        public AddChatToList() {
+        }
+
+        public AddChatToList(long chatId, ChatList chatList) {
+            this.chatId = chatId;
+            this.chatList = chatList;
+        }
+    }
+
     public static class AlternativeVideo extends Object {
     }
 

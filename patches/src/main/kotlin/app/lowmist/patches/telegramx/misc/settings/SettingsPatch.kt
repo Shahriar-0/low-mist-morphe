@@ -59,6 +59,7 @@ internal val settingsPatch = patch {
         addStrings(
             "lowmist_settings_title" to "Low Mist",
             "lowmist_category_chats" to "Chats",
+            "lowmist_category_archive" to "Archive",
             "lowmist_category_hiding" to "Hiding",
             "lowmist_category_sending" to "Sending",
             "lowmist_category_saving" to "Saving and forwarding",
@@ -68,7 +69,7 @@ internal val settingsPatch = patch {
             "lowmist_category_app" to "App",
             "lowmist_category_backup" to "Backup",
             "lowmist_export_title" to "Export",
-            "lowmist_export_summary" to "Save all Low Mist settings, custom names, hidden people and hidden words to a file",
+            "lowmist_export_summary" to "Save all Low Mist settings, custom names, archived chats, hidden people and hidden words to a file",
             "lowmist_export_done" to "Saved",
             "lowmist_import_title" to "Import",
             "lowmist_import_summary" to "Replace them with the ones of a file",
@@ -89,6 +90,7 @@ internal val settingsPatch = patch {
             listOf(
                 "settings.LowMistSettingsActivity",
                 "names.CustomNamesActivity",
+                "archive.ArchiveChoicesActivity",
                 "hiding.HiddenPeopleActivity"
             ).forEach { name ->
                 application.appendChild("activity") {

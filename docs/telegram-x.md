@@ -38,6 +38,7 @@ sent. This is how a custom name appears everywhere without a restart.
 | Keep deleted messages                | Replaces `UpdateDeleteMessages` with an edit that adds a mark                               |
 | Reveal spoilers                      | Removes the spoiler formatting of received messages                                         |
 | Ghost mode                           | Answers `ViewMessages`, `OpenMessageContent`, `SendChatAction` and `GetLinkPreview`, and changes `online` |
+| Auto archive                         | Answers a chat that appears in the chat list with `AddChatToList`. See below.                |
 | Hide people and messages             | Removes messages, notifications and chats from updates and results. See below.              |
 | Ignore mentions in muted chats       | Removes the mentions from `UpdateNotificationGroup`                                         |
 | Hide similar channels and bots       | Answers the requests for them with an empty result                                          |
@@ -45,6 +46,27 @@ sent. This is how a custom name appears everywhere without a restart.
 | My messages                          | `ChatStore` knows which account opened a group. The rest uses the menu hook and a fingerprint. |
 | Repeat message                       | Sends `ForwardMessages` to the same chat, as a copy                                         |
 | Hide "Send as" button                | Removes the sender from `UpdateNewChat` and `UpdateChatMessageSender` if it is the user     |
+
+### Auto archive
+
+TDLib keeps the folder of a chat only while the chat is in a list. `MessagesManager::update_dialog_lists` moves it back to
+the main list when it is removed, so the next message makes it appear there. Telegram itself also takes a chat out of the
+archive if it gets a message and is not muted.
+
+`AutoArchivePatch` looks at the positions in `UpdateNewChat`, `UpdateChatPosition`, `UpdateChatLastMessage` and
+`UpdateChatDraftMessage`. That is a lookup by the id of the chat, and nothing at all while the options are off.
+
+- A chat in the archive is remembered in `ArchiveChoices`, for the account that archived it.
+- A remembered chat in the main list is archived right away.
+- `ArchiveRules` has a type for each rule. It only applies after an incoming message, so turning a rule on does not send
+  hundreds of requests, and a mistake can be undone.
+- The app does not get the position in the main list while the chat is moved, so the chat does not flash there. It does
+  if TDLib answers with an error.
+- `AddChatToList` from the app means that the user moved the chat. Moving it to the main list forgets it, or makes an
+  exception if a rule applies to it. Until TDLib answers, positions of that chat are ignored, because older ones can
+  still arrive.
+
+Secret chats and chats with yourself or Telegram are left alone.
 
 ### Hidden people and messages
 

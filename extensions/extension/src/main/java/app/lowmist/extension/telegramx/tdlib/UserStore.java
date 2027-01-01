@@ -5,8 +5,10 @@ import androidx.annotation.Nullable;
 import org.drinkless.tdlib.TdApi;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -22,6 +24,7 @@ public final class UserStore implements TdlibInterceptor {
          */
         public final String username;
         public final boolean isBot;
+        public final boolean isContact;
 
         UserInfo(TdApi.User user) {
             id = user.id;
@@ -30,6 +33,7 @@ public final class UserStore implements TdlibInterceptor {
                     ? user.usernames.activeUsernames[0]
                     : "";
             isBot = user.type instanceof TdApi.UserTypeBot;
+            isContact = user.isContact;
         }
     }
 
@@ -67,6 +71,13 @@ public final class UserStore implements TdlibInterceptor {
 
     public static List<UserInfo> getAll() {
         return new ArrayList<>(users.values());
+    }
+
+    /**
+     * @return The accounts that are logged in.
+     */
+    public static Set<Integer> getClientIds() {
+        return Collections.unmodifiableSet(ownIds.keySet());
     }
 
     /**

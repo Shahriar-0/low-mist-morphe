@@ -27,6 +27,7 @@ So nothing from HushTelegram is left to do. New ideas are more useful from here 
 | Hide the accounts you block | Done: Hide people and messages |
 | Hide people without blocking them, only on this device | Done: Hide people and messages |
 | Export and import | Done: Settings > Low Mist > Backup |
+| Archive chats again after they were removed, with rules and exceptions | Done: Auto archive |
 
 ## Done
 
@@ -63,8 +64,8 @@ So nothing from HushTelegram is left to do. New ideas are more useful from here 
 | Turn off reaction effects | Hide reaction effects. Large reactions that you send by holding one stay. |
 | Hide Send as button | Hide "Send as" button. It stays in groups where you already write as a channel. |
 | Hide folder tab counters | Hide folder counters |
-| Hide channel bar buttons | **New:** Hide channel button, for "Mute" and "Discuss". The button to join stays. |
-| Install as a separate app | **New:** Install as a separate app. Not selected by default. |
+| Hide channel bar buttons | Hide channel button, for "Mute" and "Discuss". The button to join stays. |
+| Install as a separate app | Install as a separate app. Not selected by default. |
 
 ## Already part of Telegram X
 

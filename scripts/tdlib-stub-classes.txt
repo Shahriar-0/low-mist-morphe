@@ -190,6 +190,7 @@ SearchChatMessages
 SearchMessages
 GetBlockedMessageSenders
 SetMessageSenderBlockList
+AddChatToList
 OpenChat
 CloseChat
 GetLinkPreview

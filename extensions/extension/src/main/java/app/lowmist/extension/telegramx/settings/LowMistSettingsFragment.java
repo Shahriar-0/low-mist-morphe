@@ -22,6 +22,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import app.lowmist.extension.telegramx.archive.ArchiveChoicesActivity;
 import app.lowmist.extension.telegramx.hiding.HiddenPeopleActivity;
 import app.lowmist.extension.telegramx.hiding.HiddenWords;
 import app.lowmist.extension.telegramx.names.CustomNamesActivity;
@@ -50,7 +51,6 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
         categories.put("lowmist_category_chats", new Setting<?>[]{
                 Settings.CUSTOM_NAMES,
                 Settings.HIDE_PINNED_MESSAGES,
-                Settings.HIDE_ARCHIVE_ROW,
                 Settings.HIDE_FOLDER_COUNTERS,
                 Settings.HIDE_BIRTHDAY_SUGGESTION,
                 Settings.HIDE_SIMILAR_CHATS,
@@ -65,6 +65,16 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
                 Settings.MESSAGE_SECONDS,
                 Settings.STICKER_SIZE,
                 Settings.HIDE_STICKER_TIME
+        });
+        categories.put("lowmist_category_archive", new Setting<?>[]{
+                Settings.HIDE_ARCHIVE_ROW,
+                Settings.KEEP_ARCHIVED,
+                Settings.ARCHIVE_CONTACTS,
+                Settings.ARCHIVE_NON_CONTACTS,
+                Settings.ARCHIVE_BOTS,
+                Settings.ARCHIVE_GROUPS,
+                Settings.ARCHIVE_CHANNELS,
+                Settings.ARCHIVE_CHOICES
         });
         categories.put("lowmist_category_hiding", new Setting<?>[]{
                 Settings.HIDE_BLOCKED_PEOPLE,
@@ -148,6 +158,8 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
 
         if (setting == Settings.CUSTOM_NAMES) {
             preference.setIntent(new Intent(context, CustomNamesActivity.class));
+        } else if (setting == Settings.ARCHIVE_CHOICES) {
+            preference.setIntent(new Intent(context, ArchiveChoicesActivity.class));
         } else if (setting == Settings.HIDDEN_PEOPLE) {
             preference.setIntent(new Intent(context, HiddenPeopleActivity.class));
         } else if (setting == Settings.HIDDEN_WORDS) {
