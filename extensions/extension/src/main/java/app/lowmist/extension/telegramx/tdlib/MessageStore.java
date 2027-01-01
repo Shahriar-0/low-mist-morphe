@@ -7,7 +7,6 @@ import org.drinkless.tdlib.TdApi;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 import app.morphe.extension.shared.Utils;
 
@@ -60,7 +59,9 @@ public final class MessageStore implements TdlibInterceptor {
 
         @Override
         public int hashCode() {
-            return Objects.hash(clientId, chatId, messageId);
+            // Called several times for each message, so without the array that Objects.hash() needs.
+            int hash = 31 * clientId + (int) (chatId ^ chatId >>> 32);
+            return 31 * hash + (int) (messageId ^ messageId >>> 32);
         }
     }
 
@@ -129,24 +130,25 @@ public final class MessageStore implements TdlibInterceptor {
         else if (object instanceof TdApi.Message message) {
             visit(visitor, message);
         } else if (object instanceof TdApi.Messages result) {
-            visit(visitor, result.messages);
+            visitAll(visitor, result.messages);
         } else if (object instanceof TdApi.FoundMessages result) {
-            visit(visitor, result.messages);
+            visitAll(visitor, result.messages);
         } else if (object instanceof TdApi.FoundChatMessages result) {
-            visit(visitor, result.messages);
+            visitAll(visitor, result.messages);
         } else if (object instanceof TdApi.MessageThreadInfo result) {
-            visit(visitor, result.messages);
+            visitAll(visitor, result.messages);
         } else if (object instanceof TdApi.Chat chat) {
             visit(visitor, chat.lastMessage);
         }
     }
 
-    private static void visit(MessageVisitor visitor, @Nullable TdApi.Message... messages) {
-        if (messages == null) return;
+    private static void visit(MessageVisitor visitor, @Nullable TdApi.Message message) {
+        // TDLib returns null for messages that do not exist.
+        if (message != null) visitor.visit(message);
+    }
 
-        for (TdApi.Message message : messages) {
-            // TDLib returns null for messages that do not exist.
-            if (message != null) visitor.visit(message);
-        }
+    private static void visitAll(MessageVisitor visitor, @Nullable TdApi.Message[] messages) {
+        if (messages == null) return;
+        for (TdApi.Message message : messages) visit(visitor, message);
     }
 }

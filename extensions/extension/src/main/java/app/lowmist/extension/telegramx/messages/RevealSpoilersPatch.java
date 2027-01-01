@@ -63,12 +63,20 @@ public final class RevealSpoilersPatch implements TdlibInterceptor {
     }
 
     private static void reveal(TdApi.FormattedText text) {
+        // Most messages have none, and this is called for every message.
+        if (!hasSpoiler(text)) return;
+
         List<TdApi.TextEntity> remaining = new ArrayList<>(text.entities.length);
         for (TdApi.TextEntity entity : text.entities) {
             if (!(entity.type instanceof TdApi.TextEntityTypeSpoiler)) remaining.add(entity);
         }
-        if (remaining.size() != text.entities.length) {
-            text.entities = remaining.toArray(new TdApi.TextEntity[0]);
+        text.entities = remaining.toArray(new TdApi.TextEntity[0]);
+    }
+
+    private static boolean hasSpoiler(TdApi.FormattedText text) {
+        for (TdApi.TextEntity entity : text.entities) {
+            if (entity.type instanceof TdApi.TextEntityTypeSpoiler) return true;
         }
+        return false;
     }
 }

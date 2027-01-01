@@ -65,14 +65,21 @@ public final class SponsoredMessagesPatch implements TdlibInterceptor {
 
     @Nullable
     private static TdApi.ChatPosition[] removeSponsored(@Nullable TdApi.ChatPosition[] positions) {
-        if (positions == null) return null;
+        // Called for every new message, and there is almost never one.
+        if (!hasSponsored(positions)) return positions;
 
         List<TdApi.ChatPosition> remaining = new ArrayList<>(positions.length);
         for (TdApi.ChatPosition position : positions) {
             if (!isSponsored(position)) remaining.add(position);
         }
-        return remaining.size() == positions.length
-                ? positions
-                : remaining.toArray(new TdApi.ChatPosition[0]);
+        return remaining.toArray(new TdApi.ChatPosition[0]);
+    }
+
+    private static boolean hasSponsored(@Nullable TdApi.ChatPosition[] positions) {
+        if (positions == null) return false;
+        for (TdApi.ChatPosition position : positions) {
+            if (isSponsored(position)) return true;
+        }
+        return false;
     }
 }
