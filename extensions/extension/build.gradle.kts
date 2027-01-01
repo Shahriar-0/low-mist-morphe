@@ -9,6 +9,9 @@ dependencies {
 
     // Already added to the app by the shared extension.
     compileOnly(libs.morphe.extensions.library)
+
+    // Classes of the app. They exist in the app, and must not be added to it again.
+    compileOnly(project(":extensions:extension:stub"))
 }
 
 android {
