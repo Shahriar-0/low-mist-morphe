@@ -19,7 +19,7 @@ Telegram X  ── request ──>  TdlibHook.send     ──>  TDLib
 `tdlibHookPatch` replaces the two calls to the native methods of `Client` with calls to `TdlibHook`. A patch calls
 `addTdlibInterceptor` with a class that implements `TdlibInterceptor`, which can
 
-- change a request, or answer it without sending it to Telegram (`onRequest`),
+- change a request, answer it without sending it to Telegram, or hold it until the user decides (`onRequest`),
 - change or remove an update (`onUpdate`),
 - change a result (`onResult`), or send another request and use the result of that (`getNextRequest`).
 
@@ -40,6 +40,9 @@ sent. This is how a custom name appears everywhere without a restart.
 | Ghost mode                           | Answers `ViewMessages`, `OpenMessageContent`, `SendChatAction` and `GetLinkPreview`, and changes `online` |
 | Hide people and messages             | Removes messages, notifications and chats from updates and results. See below.              |
 | Ignore mentions in muted chats       | Removes the mentions from `UpdateNotificationGroup`                                         |
+| Hide similar channels and bots       | Answers the requests for them with an empty result                                          |
+| Ask before sending                   | Holds `SendMessage` while a dialog is open, and answers with an error that the app does not show |
+| My messages                          | Remembers which account opened a group. The rest uses the menu hook and a fingerprint.      |
 
 ### Hidden people and messages
 
@@ -90,6 +93,23 @@ version, but the app has a map with the name of each, and `MonetThemePatch.java`
 used for. The names are in `colors-and-properties.xml` of the
 [source code](https://github.com/TGX-Android/Telegram-X/blob/main/app/src/main/other/themes/colors-and-properties.xml).
 Colors with a meaning, such as errors and avatars, are not in the list. Themes that the user created are not changed.
+
+**Remove link tracking.** Links are cleaned when they leave the app, which is in three methods: one opens a link, one
+copies a text and one shares a text. Messages are not changed.
+
+**Message times with seconds.** The app formats the time as before, and the extension adds the seconds after the last
+number of the text. This keeps the language and the 12 or 24 hour format. The chat list uses the same method of the app
+and is not changed.
+
+**My messages.** The app can show only the messages of one person, from the menu of one of their messages. R8 inlined the
+method for it, so the patch takes the five calls from there and puts them into an extension method.
+
+**Hide archive.** Changes the field that says if the chat list needs the row, at every place that reads it.
+
+**Hide phone number.** Telegram X has this itself, as a hidden feature for testers. The patch changes the check for it.
+
+**Disable haptic feedback.** Every call to `performHapticFeedback` goes through the extension. So does
+`setOnLongClickListener`, because Android itself vibrates after a long press unless the view turns it off.
 
 **Disable update checks.** An official update is signed with another key, so Android cannot install it over the patched
 app.

@@ -8,10 +8,10 @@ HushTelegram had 84 patches when this was written.
 
 | State | Features |
 |---|---|
-| Done | 16 |
-| Already part of Telegram X | 7 |
-| Next | 10 |
-| Later | 31 |
+| Done | 24 |
+| Already part of Telegram X | 9 |
+| Next | 8 |
+| Later | 23 |
 | Telegram X has nothing like it | 11 |
 | Not planned | 9 |
 
@@ -24,9 +24,9 @@ HushTelegram had 84 patches when this was written.
 | Forward and save from private channels, and take screenshots | Done: Unlock restricted content |
 | Hide pins by default | Done: Hide pinned messages |
 | Custom names for channels | Done: Custom channel names |
-| Hide the accounts you block | **New:** Hide people and messages |
-| Hide people without blocking them, only on this device | **New:** Hide people and messages |
-| Export and import | **New:** Settings > Low Mist > Backup |
+| Hide the accounts you block | Done: Hide people and messages |
+| Hide people without blocking them, only on this device | Done: Hide people and messages |
+| Export and import | Done: Settings > Low Mist > Backup |
 
 ## Done
 
@@ -43,11 +43,19 @@ HushTelegram had 84 patches when this was written.
 | AMOLED black | Monet accent theme, with "Black background". Telegram X also has its own "Night Black". |
 | Save downloaded files | Reliable file saving fixes saving a file. It does not copy every download by itself. |
 | HushTelegram settings | Settings > Low Mist, with export and import |
-| Hide blocked users in groups | **New:** Hide people and messages. Also hides the chat, and people you did not block. |
-| Hide messages by keyword | **New:** Hide people and messages > Hidden words. No regular expressions yet. |
-| Suppress screenshot notification | **New:** Ghost mode > Hide screenshot notice |
-| Disable draft link previews | **New:** Ghost mode > Do not look up links |
-| Ignore mentions in muted chats | **New:** Ignore mentions in muted chats |
+| Hide blocked users in groups | Hide people and messages. Also hides the chat, and people you did not block. |
+| Hide messages by keyword | Hide people and messages > Hidden words. No regular expressions yet. |
+| Suppress screenshot notification | Ghost mode > Hide screenshot notice |
+| Disable draft link previews | Ghost mode > Do not look up links |
+| Ignore mentions in muted chats | Ignore mentions in muted chats |
+| Strip link tracking | **New:** Remove link tracking, for links you open, copy or share |
+| Message times with seconds | **New:** Message times with seconds |
+| My messages | **New:** My messages, in the menu of a group |
+| Hide recommendations | **New:** Hide similar channels and bots |
+| Disable pull to archive | **New:** Hide archive. Telegram X can only collapse the row, and pulling down shows it again. |
+| Hide phone number | **New:** Hide phone number. Telegram X has it, but only testers can turn it on. |
+| Turn off haptic feedback | **New:** Disable haptic feedback |
+| Ask before sending a sticker | **New:** Ask before sending, also for GIFs, voice messages and video messages |
 
 ## Already part of Telegram X
 
@@ -60,6 +68,8 @@ HushTelegram had 84 patches when this was written.
 | Disable double-tap reactions | "Quick Reaction" can be turned off |
 | Open links externally | "In-app Browser" can be turned off |
 | Start the camera on the rear lens | "Start with rear-facing camera", for video messages |
+| Exact numbers | Members, views and reactions are never shortened |
+| Disable chat swipe actions | The chat list has none. The ones for messages are "Swipe actions" in Themes and Chats. |
 
 ## Next
 
@@ -67,39 +77,29 @@ In this order.
 
 | HushTelegram | What it does |
 |---|---|
-| Strip link tracking | Remove utm_source and similar from links you open, copy or share |
-| Message times with seconds | Show 9:41:27 instead of 9:41 |
-| Exact numbers | Show 12,345 instead of 12.3K |
-| My messages | Find your own messages in a group from its menu. The menu hook for this exists now. |
-| Hide recommendations | Do not load similar channels and bots |
-| Disable pull to archive | Do not open the archive by accident |
-| Disable chat swipe actions | Do not change a chat by accident |
-| Hide phone number | Cover your own number in the settings and profile |
-| Turn off haptic feedback | No vibration for taps and long presses |
-| Ask before sending a sticker | Also for GIFs and voice messages. Telegram X only asks before calls. |
+| Add Repeat to the message menu | Send a message to the same chat again |
+| Hide keyboard on scroll | Close the keyboard when you scroll through a chat |
+| Change sticker size | Smaller or larger stickers in chats |
+| Hide time on stickers | Only the sticker, without the time on it |
+| Play voice messages one at a time | Do not go on with the next one |
+| Turn off reaction effects | No animation over the whole chat |
+| Hide Send as button | No button to choose who you write as |
+| Hide folder tab counters | No unread numbers on the folders |
 
-Two additions to what is new also belong here: hiding the replies of others to hidden people, and hiding a person from
-the menu of a message.
+Two additions to "Hide people and messages" also belong here: hiding the replies of others to hidden people, and hiding
+a person from the menu of a message.
 
 ## Later
 
 Possible, but each needs code of Telegram X to be found first, or is useful to fewer people. Some of them may turn out
 to be unnecessary for Telegram X.
 
-- Hide keyboard on scroll
 - Hide contacts on Telegram
-- Hide folder tab counters
 - Hide Contacts tab
-- Hide Send as button
-- Hide time on stickers
-- Change sticker size
-- Turn off reaction effects
 - Disable pull to next channel
-- Add Repeat to the message menu
 - Use normal paste
 - Text direction
 - Voice messages in the music player
-- Play voice messages one at a time
 - Keep videos muted on volume keys
 - Proxy in the chat list menu
 - Folders by chat type
