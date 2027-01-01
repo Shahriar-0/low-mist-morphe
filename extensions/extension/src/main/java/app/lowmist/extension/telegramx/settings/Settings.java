@@ -22,6 +22,7 @@ public final class Settings {
     public static final BooleanSetting HIDE_BIRTHDAY_SUGGESTION = new BooleanSetting("lowmist_hide_birthday_suggestion", TRUE, true);
 
     // Saving
+    public static final BooleanSetting UNLOCK_RESTRICTED_CONTENT = new BooleanSetting("lowmist_unlock_restricted_content", TRUE, true);
     public static final BooleanSetting RELIABLE_FILE_SAVING = new BooleanSetting("lowmist_reliable_file_saving", TRUE);
 
     // Appearance

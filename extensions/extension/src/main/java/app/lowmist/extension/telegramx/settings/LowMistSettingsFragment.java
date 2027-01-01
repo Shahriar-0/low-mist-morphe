@@ -38,6 +38,7 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
                 Settings.HIDE_PROXY_SPONSOR
         });
         categories.put("lowmist_category_saving", new Setting<?>[]{
+                Settings.UNLOCK_RESTRICTED_CONTENT,
                 Settings.RELIABLE_FILE_SAVING
         });
         categories.put("lowmist_category_appearance", new Setting<?>[]{
