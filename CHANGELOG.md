@@ -1,3 +1,10 @@
+## [1.2.0-dev.4](https://github.com/Shahriar-0/low-mist-morphe/compare/v1.2.0-dev.3...v1.2.0-dev.4) (2027-01-01)
+
+### 🚀 Updated App Support
+
+* add Telegram X 0.29.3.1840 NOP support ([e769ff1](https://github.com/Shahriar-0/low-mist-morphe/commit/e769ff1047409e624dead8f5c46858339bbb788a))
+* add Telegram X 0.29.3.1840 NOP support ([ff3f461](https://github.com/Shahriar-0/low-mist-morphe/commit/ff3f4612ba291571a9e200eedf7c3b405bb8a9f8))
+
 ## [1.2.0-dev.3](https://github.com/Shahriar-0/low-mist-morphe/compare/v1.2.0-dev.2...v1.2.0-dev.3) (2027-01-01)
 
 ### ✨ New Features

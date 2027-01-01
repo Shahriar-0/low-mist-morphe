@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.2.0-dev.3",
+  "version": "1.2.0-dev.4",
   "patches": [
     {
       "name": "Ask before sending",
@@ -31,6 +31,13 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -68,6 +75,13 @@
               "isExperimental": false,
               "minSdk": 33,
               "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -103,6 +117,13 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -140,6 +161,13 @@
               "isExperimental": false,
               "minSdk": 33,
               "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -175,6 +203,13 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -212,6 +247,13 @@
               "isExperimental": false,
               "minSdk": 33,
               "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -247,6 +289,13 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -284,6 +333,13 @@
               "isExperimental": false,
               "minSdk": 33,
               "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -319,6 +375,13 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -356,6 +419,13 @@
               "isExperimental": false,
               "minSdk": 33,
               "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -391,6 +461,13 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -428,6 +505,13 @@
               "isExperimental": false,
               "minSdk": 33,
               "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -463,6 +547,13 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -500,6 +591,13 @@
               "isExperimental": false,
               "minSdk": 33,
               "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -535,6 +633,13 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -572,6 +677,13 @@
               "isExperimental": false,
               "minSdk": 33,
               "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -607,6 +719,13 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -663,6 +782,13 @@
               "isExperimental": false,
               "minSdk": 33,
               "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -698,6 +824,13 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -735,6 +868,13 @@
               "isExperimental": false,
               "minSdk": 33,
               "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -770,6 +910,13 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -807,6 +954,13 @@
               "isExperimental": false,
               "minSdk": 33,
               "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -842,6 +996,13 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -879,6 +1040,13 @@
               "isExperimental": false,
               "minSdk": 33,
               "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -914,6 +1082,13 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -951,6 +1126,13 @@
               "isExperimental": false,
               "minSdk": 33,
               "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -986,6 +1168,13 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -1023,6 +1212,13 @@
               "isExperimental": false,
               "minSdk": 33,
               "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
             }
           ]
         }
@@ -1058,6 +1254,13 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
