@@ -2694,6 +2694,19 @@ public class TdApi {
         }
     }
 
+    public static class UpdateChatMessageSender extends Update {
+        public long chatId;
+        public MessageSender messageSenderId;
+
+        public UpdateChatMessageSender() {
+        }
+
+        public UpdateChatMessageSender(long chatId, MessageSender messageSenderId) {
+            this.chatId = chatId;
+            this.messageSenderId = messageSenderId;
+        }
+    }
+
     public static class UpdateChatNotificationSettings extends Update {
         public long chatId;
         public ChatNotificationSettings notificationSettings;

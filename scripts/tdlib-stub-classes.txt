@@ -141,6 +141,7 @@ UpdateOption
 UpdateAuthorizationState
 UpdateChatAction
 UpdateChatBlockList
+UpdateChatMessageSender
 UpdateChatReadInbox
 UpdateChatIsMarkedAsUnread
 UpdateChatNotificationSettings
