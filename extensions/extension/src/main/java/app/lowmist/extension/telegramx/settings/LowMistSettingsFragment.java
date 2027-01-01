@@ -51,6 +51,7 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
                 Settings.CUSTOM_NAMES,
                 Settings.HIDE_PINNED_MESSAGES,
                 Settings.HIDE_ARCHIVE_ROW,
+                Settings.HIDE_FOLDER_COUNTERS,
                 Settings.HIDE_BIRTHDAY_SUGGESTION,
                 Settings.HIDE_SIMILAR_CHATS,
                 Settings.HIDE_SPONSORED_MESSAGES,

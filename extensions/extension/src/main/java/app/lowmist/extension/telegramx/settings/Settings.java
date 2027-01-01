@@ -25,6 +25,7 @@ public final class Settings {
     public static final BooleanSetting HIDE_SIMILAR_CHATS = new BooleanSetting("lowmist_hide_similar_chats", FALSE);
     public static final BooleanSetting HIDE_PINNED_MESSAGES = new BooleanSetting("lowmist_hide_pinned_messages", FALSE);
     public static final BooleanSetting HIDE_ARCHIVE_ROW = new BooleanSetting("lowmist_hide_archive_row", FALSE, true);
+    public static final BooleanSetting HIDE_FOLDER_COUNTERS = new BooleanSetting("lowmist_hide_folder_counters", FALSE, true);
     public static final BooleanSetting KEEP_DELETED_MESSAGES = new BooleanSetting("lowmist_keep_deleted_messages", FALSE);
     public static final BooleanSetting REVEAL_SPOILERS = new BooleanSetting("lowmist_reveal_spoilers", FALSE, true);
     public static final BooleanSetting PLAY_ONE_VOICE_MESSAGE = new BooleanSetting("lowmist_play_one_voice_message", FALSE);
