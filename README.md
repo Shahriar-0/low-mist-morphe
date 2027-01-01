@@ -14,9 +14,9 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.2.0-dev.4](https://github.com/Shahriar-0/low-mist-morphe/releases/tag/v1.2.0-dev.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;29 patches total
+> **[v1.2.0](https://github.com/Shahriar-0/low-mist-morphe/releases/tag/v1.2.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;30 patches total
 <details open>
-<summary>📦 Telegram X&nbsp;&nbsp;•&nbsp;&nbsp;29 patches</summary>
+<summary>📦 Telegram X&nbsp;&nbsp;•&nbsp;&nbsp;30 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -27,6 +27,7 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Ask before sending](#ask-before-sending) | Adds options to ask before a sticker, GIF, voice message or video message is sent. |  |
+| [Auto archive](#auto-archive) | Adds options to return archived chats to the archive when there is a new message, and to archive whole types of chats with exceptions. |  |
 | [Custom channel names](#custom-channel-names) | Adds an option to the menu of channels and groups to give them another name that only you see. |  |
 | [Disable haptic feedback](#disable-haptic-feedback) | Adds an option to not vibrate when something is tapped or held. |  |
 | [Disable update checks](#disable-update-checks) | Stops Telegram X from offering updates, which cannot be installed over a patched app. |  |
