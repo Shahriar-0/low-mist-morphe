@@ -1,3 +1,26 @@
+## [1.2.0-dev.1](https://github.com/Shahriar-0/low-mist-morphe/compare/v1.1.3...v1.2.0-dev.1) (2027-01-01)
+
+### 🐛 Bug Fixes
+
+* **telegram-x:** Fix `Monet accent theme` ([0df3c4f](https://github.com/Shahriar-0/low-mist-morphe/commit/0df3c4f9921872e99950ef61b75bd9e24c77e2e9))
+
+### ✨ New Features
+
+* **telegram-x:** Add `Custom channel names` patch ([15e5604](https://github.com/Shahriar-0/low-mist-morphe/commit/15e5604a2b9a9520a274517c178e607165968530))
+* **telegram-x:** Add `Disable update checks` patch ([a70f4b4](https://github.com/Shahriar-0/low-mist-morphe/commit/a70f4b497bd3f19a817a5a34a15de4d8dcc464ea))
+* **telegram-x:** Add `Ghost mode` patch ([acc8992](https://github.com/Shahriar-0/low-mist-morphe/commit/acc8992f58d59830fa70c40cacf94efde4f1898f))
+* **telegram-x:** Add `Hide birthday suggestion` patch ([7f4c35a](https://github.com/Shahriar-0/low-mist-morphe/commit/7f4c35a4134203d588f1666e7194f706611dbc77))
+* **telegram-x:** Add `Hide pinned messages` patch ([9747616](https://github.com/Shahriar-0/low-mist-morphe/commit/9747616ebc5a420ae7d14deb294d1bc695b6c8ab))
+* **telegram-x:** Add `Keep deleted messages` patch ([9456731](https://github.com/Shahriar-0/low-mist-morphe/commit/945673187f110384dd7f4a1ad38dc30a1a08c4ab))
+* **telegram-x:** Add `Reliable file saving` patch ([81d4cef](https://github.com/Shahriar-0/low-mist-morphe/commit/81d4cefc04ef36afad7f14384f1427c38658dd8c))
+* **telegram-x:** Add `Reveal spoilers` patch ([52cde37](https://github.com/Shahriar-0/low-mist-morphe/commit/52cde37af9fb328dede529329c1c22f4c8f6cdba))
+* **telegram-x:** Add `Unlock restricted content` patch ([1e18ccb](https://github.com/Shahriar-0/low-mist-morphe/commit/1e18ccb51697354b5179f4622c0310c7067ca586))
+* **telegram-x:** Add a settings screen ([03993b3](https://github.com/Shahriar-0/low-mist-morphe/commit/03993b3862520a98cef51d7222cd94750555a069))
+
+### 🚀 Updated App Support
+
+* **telegram-x:** Support 0.29.3.1840 in `Remove Telegram X sponsored messages` ([0be9b65](https://github.com/Shahriar-0/low-mist-morphe/commit/0be9b6568df4f658077912ef35f15cfdcfcf1dcb))
+
 ## [1.1.3](https://github.com/Shahriar-0/low-mist-morphe/compare/v1.1.2...v1.1.3) (2026-12-26)
 
 ### 🐛 Bug Fixes

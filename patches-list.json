@@ -1,43 +1,10 @@
 {
-  "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.1.3",
+  "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
+  "version": "1.2.0-dev.1",
   "patches": [
     {
-      "name": "Monet accent theme",
-      "description": "Adds Android’s wallpaper-based Monet palette to Telegram X surfaces, text, and controls.",
-      "default": false,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "org.thunderdog.challegram",
-          "name": "Telegram X",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#3F73A8",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "0.29.2.1834-arm64-v8a",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "0.29.1.1817-arm64-v8a",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Remove Telegram X sponsored messages",
-      "description": "Blocks Telegram X sponsored-message requests.",
+      "name": "Custom channel names",
+      "description": "Adds an option to the menu of channels and groups to give them another name that only you see.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -47,20 +14,383 @@
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#3F73A8",
-          "signatures": null,
+          "signatures": [
+            "eb801a303294ba02a84d030ebb1216c438ac985ad4b89208e32d7a7190dcdd33"
+          ],
+          "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "0.29.2.1834-arm64-v8a",
+              "version": "0.29.3.1840-arm64-v8a",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 33,
               "description": null
             },
             {
-              "version": "0.29.1.1817-arm64-v8a",
+              "version": "0.29.3.1840-arm",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 33,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable update checks",
+      "description": "Stops Telegram X from offering updates, which cannot be installed over a patched app.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thunderdog.challegram",
+          "name": "Telegram X",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3F73A8",
+          "signatures": [
+            "eb801a303294ba02a84d030ebb1216c438ac985ad4b89208e32d7a7190dcdd33"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.29.3.1840-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Ghost mode",
+      "description": "Adds options to hide read receipts, typing and being online.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thunderdog.challegram",
+          "name": "Telegram X",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3F73A8",
+          "signatures": [
+            "eb801a303294ba02a84d030ebb1216c438ac985ad4b89208e32d7a7190dcdd33"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.29.3.1840-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide birthday suggestion",
+      "description": "Stops Telegram X from asking for a birthday.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thunderdog.challegram",
+          "name": "Telegram X",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3F73A8",
+          "signatures": [
+            "eb801a303294ba02a84d030ebb1216c438ac985ad4b89208e32d7a7190dcdd33"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.29.3.1840-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide pinned messages",
+      "description": "Adds an option to hide the pinned messages of every chat until they are opened from the chat menu.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thunderdog.challegram",
+          "name": "Telegram X",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3F73A8",
+          "signatures": [
+            "eb801a303294ba02a84d030ebb1216c438ac985ad4b89208e32d7a7190dcdd33"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.29.3.1840-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Keep deleted messages",
+      "description": "Adds an option to keep showing messages after the sender deletes them.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thunderdog.challegram",
+          "name": "Telegram X",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3F73A8",
+          "signatures": [
+            "eb801a303294ba02a84d030ebb1216c438ac985ad4b89208e32d7a7190dcdd33"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.29.3.1840-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Monet accent theme",
+      "description": "Adds an option to use the wallpaper colors of Android for the themes of Telegram X. Needs Android 12 or later.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thunderdog.challegram",
+          "name": "Telegram X",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3F73A8",
+          "signatures": [
+            "eb801a303294ba02a84d030ebb1216c438ac985ad4b89208e32d7a7190dcdd33"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.29.3.1840-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Reliable file saving",
+      "description": "Fixes saving music and other files, which sometimes does nothing and shows no error.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thunderdog.challegram",
+          "name": "Telegram X",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3F73A8",
+          "signatures": [
+            "eb801a303294ba02a84d030ebb1216c438ac985ad4b89208e32d7a7190dcdd33"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.29.3.1840-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove Telegram X sponsored messages",
+      "description": "Removes sponsored messages, search results and video ads, and the channel a proxy adds to the chat list.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thunderdog.challegram",
+          "name": "Telegram X",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3F73A8",
+          "signatures": [
+            "eb801a303294ba02a84d030ebb1216c438ac985ad4b89208e32d7a7190dcdd33"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.29.3.1840-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Reveal spoilers",
+      "description": "Adds an option to always show text and media that is hidden as a spoiler.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thunderdog.challegram",
+          "name": "Telegram X",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3F73A8",
+          "signatures": [
+            "eb801a303294ba02a84d030ebb1216c438ac985ad4b89208e32d7a7190dcdd33"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.29.3.1840-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock restricted content",
+      "description": "Allows saving, copying, forwarding and taking screenshots in channels and groups that restrict it.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thunderdog.challegram",
+          "name": "Telegram X",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3F73A8",
+          "signatures": [
+            "eb801a303294ba02a84d030ebb1216c438ac985ad4b89208e32d7a7190dcdd33"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.29.3.1840-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
               "description": null
             }
           ]
