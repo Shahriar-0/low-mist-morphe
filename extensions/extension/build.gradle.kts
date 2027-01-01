@@ -14,6 +14,8 @@ dependencies {
     compileOnly(project(":extensions:extension:stub"))
 
     testImplementation(libs.junit)
+    // The one of Android does nothing in unit tests.
+    testImplementation(libs.json)
     testImplementation(libs.annotation)
     testImplementation(libs.morphe.extensions.library)
     testImplementation(project(":extensions:extension:stub"))

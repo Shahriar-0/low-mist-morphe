@@ -8,6 +8,7 @@ gson = "2.15.0"
 animalsniffer = "2.0.1"
 gummy-bears = "0.16.0"
 junit = "4.13.2"
+json = "20250517"
 kotlinx-coroutines = "1.10.2"
 
 [libraries]
@@ -24,6 +25,7 @@ morphe-extensions-library = { module = "io.github.morpheapp:morphe-extensions-li
 
 # Only used by tests and the patchApk task.
 junit = { module = "junit:junit", version.ref = "junit" }
+json = { module = "org.json:json", version.ref = "json" }
 kotlinx-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 
 [plugins]

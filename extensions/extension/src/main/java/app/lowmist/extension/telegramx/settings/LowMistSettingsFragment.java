@@ -9,6 +9,10 @@ import android.preference.PreferenceCategory;
 import android.preference.PreferenceFragment;
 import android.preference.PreferenceScreen;
 import android.preference.SwitchPreference;
+import android.text.InputType;
+import android.view.Gravity;
+import android.widget.EditText;
+import android.widget.FrameLayout;
 
 import androidx.annotation.Nullable;
 
@@ -16,12 +20,15 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import app.lowmist.extension.telegramx.hiding.HiddenPeopleActivity;
+import app.lowmist.extension.telegramx.hiding.HiddenWords;
 import app.lowmist.extension.telegramx.names.CustomNamesActivity;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.ui.Dim;
 
 /**
  * Lists the settings of the patches that are applied.
@@ -42,6 +49,11 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
                 Settings.HIDE_PROXY_SPONSOR,
                 Settings.KEEP_DELETED_MESSAGES,
                 Settings.REVEAL_SPOILERS
+        });
+        categories.put("lowmist_category_hiding", new Setting<?>[]{
+                Settings.HIDE_BLOCKED_PEOPLE,
+                Settings.HIDDEN_PEOPLE,
+                Settings.HIDDEN_WORDS
         });
         categories.put("lowmist_category_saving", new Setting<?>[]{
                 Settings.UNLOCK_RESTRICTED_CONTENT,
@@ -106,6 +118,10 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
 
         if (setting == Settings.CUSTOM_NAMES) {
             preference.setIntent(new Intent(context, CustomNamesActivity.class));
+        } else if (setting == Settings.HIDDEN_PEOPLE) {
+            preference.setIntent(new Intent(context, HiddenPeopleActivity.class));
+        } else if (setting == Settings.HIDDEN_WORDS) {
+            setOnClick(preference, this::showHiddenWordsDialog);
         }
         return preference;
     }
@@ -120,6 +136,40 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
             return true;
         });
         return preference;
+    }
+
+    private static void setOnClick(Preference preference, Runnable action) {
+        preference.setOnPreferenceClickListener(clicked -> {
+            try {
+                action.run();
+            } catch (Exception ex) {
+                Logger.printException(() -> "onPreferenceClick failure", ex);
+            }
+            return true;
+        });
+    }
+
+    private void showHiddenWordsDialog() {
+        EditText input = new EditText(getActivity());
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+        input.setHint(ResourceUtils.getString("lowmist_hidden_words_hint"));
+        input.setMinLines(4);
+        input.setMaxLines(10);
+        input.setGravity(Gravity.TOP | Gravity.START);
+        input.setText(Settings.HIDDEN_WORDS.get());
+
+        FrameLayout layout = new FrameLayout(getActivity());
+        layout.setPadding(Dim.dp(20), Dim.dp(8), Dim.dp(20), 0);
+        layout.addView(input);
+
+        new AlertDialog.Builder(getActivity())
+                .setTitle(ResourceUtils.getString("lowmist_hidden_words_title"))
+                .setMessage(ResourceUtils.getString("lowmist_hidden_words_message"))
+                .setView(layout)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(android.R.string.ok,
+                        (dialog, button) -> HiddenWords.set(input.getText().toString()))
+                .show();
     }
 
     /**

@@ -59,6 +59,7 @@ internal val settingsPatch = patch {
         addStrings(
             "lowmist_settings_title" to "Low Mist",
             "lowmist_category_chats" to "Chats",
+            "lowmist_category_hiding" to "Hiding",
             "lowmist_category_saving" to "Saving and forwarding",
             "lowmist_category_privacy" to "Privacy",
             "lowmist_category_appearance" to "Appearance",
@@ -75,7 +76,8 @@ internal val settingsPatch = patch {
             val application = manifest.root.elements("application").first()
             listOf(
                 "settings.LowMistSettingsActivity",
-                "names.CustomNamesActivity"
+                "names.CustomNamesActivity",
+                "hiding.HiddenPeopleActivity"
             ).forEach { name ->
                 application.appendChild("activity") {
                     setAttribute("android:name", EXTENSION_PACKAGE.drop(1).replace('/', '.') + ".$name")

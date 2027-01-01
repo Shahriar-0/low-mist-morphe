@@ -25,6 +25,9 @@ public final class Settings {
     public static final BooleanSetting KEEP_DELETED_MESSAGES = new BooleanSetting("lowmist_keep_deleted_messages", FALSE);
     public static final BooleanSetting REVEAL_SPOILERS = new BooleanSetting("lowmist_reveal_spoilers", FALSE, true);
 
+    // Hiding
+    public static final BooleanSetting HIDE_BLOCKED_PEOPLE = new BooleanSetting("lowmist_hide_blocked_people", TRUE, true);
+
     // Saving
     public static final BooleanSetting UNLOCK_RESTRICTED_CONTENT = new BooleanSetting("lowmist_unlock_restricted_content", TRUE, true);
     public static final BooleanSetting RELIABLE_FILE_SAVING = new BooleanSetting("lowmist_reliable_file_saving", TRUE);
@@ -43,6 +46,11 @@ public final class Settings {
 
     // Not shown as a switch.
     public static final StringSetting CUSTOM_NAMES = new StringSetting("lowmist_custom_names", "");
+    public static final StringSetting HIDDEN_PEOPLE = new StringSetting("lowmist_hidden_people", "");
+    public static final StringSetting HIDDEN_WORDS = new StringSetting("lowmist_hidden_words", "");
+
+    // What the app saves for itself, and is not part of an export.
+    public static final StringSetting BLOCKED_PEOPLE = new StringSetting("lowmist_blocked_people", "", false, false);
     public static final StringSetting OPENED_PINNED_MESSAGES = new StringSetting("lowmist_opened_pinned_messages", "", false, false);
 
     private Settings() {
