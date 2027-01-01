@@ -63,3 +63,19 @@ internal object ShowMessagesOfExtensionFingerprint : Fingerprint(
     definingClass = MY_MESSAGES_EXTENSION_CLASS,
     name = "showMessagesOf"
 )
+
+/**
+ * Shows the button at the bottom of a chat where the user cannot write. The parameters are what it does, the chat of
+ * "Discuss", and if it's animated.
+ */
+internal object ShowBottomButtonFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("I", "J", "Z"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT_BYTE, definingClass = "this"),
+        resourceLiteral(ResourceType.ID, "btn_openLinkedChat"),
+        resourceLiteral(ResourceType.ID, "btn_mute"),
+        // Sets if it's visible, and if that is animated.
+        methodCall(returnType = "V", parameters = listOf("Landroid/view/View;", "Z", "Z"))
+    )
+)

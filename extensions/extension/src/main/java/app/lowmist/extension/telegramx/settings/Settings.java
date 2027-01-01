@@ -31,6 +31,7 @@ public final class Settings {
     public static final BooleanSetting PLAY_ONE_VOICE_MESSAGE = new BooleanSetting("lowmist_play_one_voice_message", FALSE);
     public static final BooleanSetting HIDE_REACTION_EFFECTS = new BooleanSetting("lowmist_hide_reaction_effects", FALSE);
     public static final BooleanSetting HIDE_SEND_AS = new BooleanSetting("lowmist_hide_send_as", FALSE, true);
+    public static final BooleanSetting HIDE_CHANNEL_BUTTON = new BooleanSetting("lowmist_hide_channel_button", FALSE);
     public static final BooleanSetting MESSAGE_SECONDS = new BooleanSetting("lowmist_message_seconds", FALSE, true);
     public static final IntegerSetting STICKER_SIZE = new IntegerSetting("lowmist_sticker_size", 100, true);
     public static final BooleanSetting HIDE_STICKER_TIME = new BooleanSetting("lowmist_hide_sticker_time", FALSE);

@@ -61,6 +61,7 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
                 Settings.PLAY_ONE_VOICE_MESSAGE,
                 Settings.HIDE_REACTION_EFFECTS,
                 Settings.HIDE_SEND_AS,
+                Settings.HIDE_CHANNEL_BUTTON,
                 Settings.MESSAGE_SECONDS,
                 Settings.STICKER_SIZE,
                 Settings.HIDE_STICKER_TIME
