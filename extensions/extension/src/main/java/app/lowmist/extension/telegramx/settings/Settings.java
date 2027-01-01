@@ -19,6 +19,7 @@ public final class Settings {
     // Chats
     public static final BooleanSetting HIDE_SPONSORED_MESSAGES = new BooleanSetting("lowmist_hide_sponsored_messages", TRUE);
     public static final BooleanSetting HIDE_PROXY_SPONSOR = new BooleanSetting("lowmist_hide_proxy_sponsor", TRUE, true);
+    public static final BooleanSetting HIDE_BIRTHDAY_SUGGESTION = new BooleanSetting("lowmist_hide_birthday_suggestion", TRUE, true);
 
     // Appearance
     public static final BooleanSetting MONET_THEME = new BooleanSetting("lowmist_monet_theme", FALSE, true);
