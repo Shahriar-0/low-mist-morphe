@@ -19,8 +19,9 @@ internal object Constants {
         signatures = setOf("eb801a303294ba02a84d030ebb1216c438ac985ad4b89208e32d7a7190dcdd33"),
         targets = listOf(
             AppTarget(version = "0.29.3.1840-arm64-v8a", minSdk = 33),
-            // The APK of the GitHub release, which has both arm64-v8a and armeabi-v7a.
             AppTarget(version = "0.29.3.1840-arm", minSdk = 33)
+            // Android 7.0–9.0 (Nougat, Oreo, Pie).
+            AppTarget(version = "0.29.3.1840-nop-arm", minSdk = 24)
         )
     )
 }
