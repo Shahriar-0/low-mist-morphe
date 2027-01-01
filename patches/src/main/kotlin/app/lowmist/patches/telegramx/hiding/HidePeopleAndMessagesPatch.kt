@@ -3,7 +3,9 @@ package app.lowmist.patches.telegramx.hiding
 import app.lowmist.patches.shared.Constants.COMPATIBILITY_TELEGRAM_X
 import app.lowmist.patches.shared.Constants.EXTENSION_PACKAGE
 import app.lowmist.patches.telegramx.misc.menu.addMenuItem
+import app.lowmist.patches.telegramx.misc.menu.addMessageMenuItem
 import app.lowmist.patches.telegramx.misc.menu.menuHookPatch
+import app.lowmist.patches.telegramx.misc.menu.messageMenuHookPatch
 import app.lowmist.patches.telegramx.misc.settings.addId
 import app.lowmist.patches.telegramx.misc.settings.addSetting
 import app.lowmist.patches.telegramx.misc.settings.addStrings
@@ -23,11 +25,13 @@ val hidePeopleAndMessagesPatch = patch(
     dependsOn(
         settingsPatch,
         tdlibHookPatch,
-        menuHookPatch
+        menuHookPatch,
+        messageMenuHookPatch
     )
 
     execute {
         addId("lowmist_hide_person")
+        addId("lowmist_hide_sender")
         addStrings(
             "lowmist_hide_person" to "Hide this person",
             "lowmist_stop_hiding" to "Stop hiding",
@@ -35,7 +39,7 @@ val hidePeopleAndMessagesPatch = patch(
             "lowmist_person_not_hidden" to "Not hidden anymore. Open a chat again to see the messages.",
             "lowmist_hidden_people_search" to "Search people by name or username",
             "lowmist_hidden_people_empty" to "Nobody is hidden. Search for somebody here, or use \"Hide this person\" " +
-                    "in the menu of a profile.",
+                    "in the menu of a profile or message.",
             "lowmist_hidden_people_hidden" to "Hidden. Tap to show again.",
             "lowmist_hidden_words_hint" to "One word or phrase per line",
             "lowmist_hidden_words_message" to "Messages in groups and channels are hidden if they have one of these. " +
@@ -59,5 +63,6 @@ val hidePeopleAndMessagesPatch = patch(
         )
         addTdlibInterceptor("$EXTENSION_PACKAGE/hiding/HideMessagesPatch;")
         addMenuItem("$EXTENSION_PACKAGE/hiding/HidePersonMenuItem;")
+        addMessageMenuItem("$EXTENSION_PACKAGE/hiding/HideSenderMenuItem;")
     }
 }
