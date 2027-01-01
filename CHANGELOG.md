@@ -1,3 +1,14 @@
+## [1.2.0-dev.5](https://github.com/Shahriar-0/low-mist-morphe/compare/v1.2.0-dev.4...v1.2.0-dev.5) (2027-01-01)
+
+### ✨ New Features
+
+* **Telegram X:** Add `Auto archive` patch ([07443d3](https://github.com/Shahriar-0/low-mist-morphe/commit/07443d396b2b63e63f8b8be7cea546a8aac58f48))
+
+### 🔧 Improvements
+
+* **Telegram X - Hide people and messages:** Only look at hidden chats for the unread badges ([fb656fc](https://github.com/Shahriar-0/low-mist-morphe/commit/fb656fc66f2ad2e42e9bb34c56c03a4dca77b4f5))
+* **Telegram X:** Do less for each message that arrives ([5a13c5b](https://github.com/Shahriar-0/low-mist-morphe/commit/5a13c5bdd2998ab17eb97f2bc5c3d8603298a081))
+
 ## [1.2.0-dev.4](https://github.com/Shahriar-0/low-mist-morphe/compare/v1.2.0-dev.3...v1.2.0-dev.4) (2027-01-01)
 
 ### 🚀 Updated App Support

@@ -1,10 +1,53 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.2.0-dev.4",
+  "version": "1.2.0-dev.5",
   "patches": [
     {
       "name": "Ask before sending",
       "description": "Adds options to ask before a sticker, GIF, voice message or video message is sent.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thunderdog.challegram",
+          "name": "Telegram X",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3F73A8",
+          "signatures": [
+            "eb801a303294ba02a84d030ebb1216c438ac985ad4b89208e32d7a7190dcdd33"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.29.3.1840-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-nop-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Auto archive",
+      "description": "Adds options to return archived chats to the archive when there is a new message, and to archive whole types of chats with exceptions.",
       "default": true,
       "category": null,
       "compatiblePackages": [
