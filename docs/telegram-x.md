@@ -129,6 +129,14 @@ is how the patch knows which one to skip.
 
 **Hide folder counters.** Changes the number to 0 before the app shows it, and for 0 it shows nothing.
 
+**Hide channel button.** The button to join a channel is the same one as "Mute" and "Discuss". So it is only hidden for
+these two, when the app is about to show it, and the button to join still works.
+
+**Install as a separate app.** Two apps cannot have the same package name, content providers, permissions or account
+type. The app has these in the manifest, in two strings, and as constants in its code, and the patch changes all of them.
+If only the manifest was changed, sharing a file would crash, and the buttons of notifications would go to the official
+app. Links to the Play Store keep the original name. Class names and resources do not have to be unique.
+
 **Disable update checks.** An official update is signed with another key, so Android cannot install it over the patched
 app.
 

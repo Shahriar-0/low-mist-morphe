@@ -8,12 +8,12 @@ HushTelegram had 84 patches when this was written.
 
 | State | Features |
 |---|---|
-| Done | 31 |
-| Already part of Telegram X | 10 |
-| Next | 8 |
-| Later | 15 |
-| Telegram X has nothing like it | 11 |
-| Not planned | 9 |
+| Done | 33 |
+| Already part of Telegram X | 17 |
+| Telegram X has nothing like it | 19 |
+| Not planned | 15 |
+
+So nothing from HushTelegram is left to do. New ideas are more useful from here on than what remains below.
 
 ## Requested, and not from HushTelegram
 
@@ -56,13 +56,15 @@ HushTelegram had 84 patches when this was written.
 | Hide phone number | Hide phone number. Telegram X has it, but only testers can turn it on. |
 | Turn off haptic feedback | Disable haptic feedback |
 | Ask before sending a sticker | Ask before sending, also for GIFs, voice messages and video messages |
-| Add Repeat to the message menu | **New:** Repeat message. Not for polls, and not in channels. |
-| Change sticker size | **New:** Sticker size and time. Also for single large emoji. |
-| Hide time on stickers | **New:** Sticker size and time |
-| Play voice messages one at a time | **New:** Play voice messages one at a time, also for video messages |
-| Turn off reaction effects | **New:** Hide reaction effects. Large reactions that you send by holding one stay. |
-| Hide Send as button | **New:** Hide "Send as" button. It stays in groups where you already write as a channel. |
-| Hide folder tab counters | **New:** Hide folder counters |
+| Add Repeat to the message menu | Repeat message. Not for polls, and not in channels. |
+| Change sticker size | Sticker size and time. Also for single large emoji. |
+| Hide time on stickers | Sticker size and time |
+| Play voice messages one at a time | Play voice messages one at a time, also for video messages |
+| Turn off reaction effects | Hide reaction effects. Large reactions that you send by holding one stay. |
+| Hide Send as button | Hide "Send as" button. It stays in groups where you already write as a channel. |
+| Hide folder tab counters | Hide folder counters |
+| Hide channel bar buttons | **New:** Hide channel button, for "Mute" and "Discuss". The button to join stays. |
+| Install as a separate app | **New:** Install as a separate app. Not selected by default. |
 
 ## Already part of Telegram X
 
@@ -78,45 +80,18 @@ HushTelegram had 84 patches when this was written.
 | Exact numbers | Members, views and reactions are never shortened |
 | Disable chat swipe actions | The chat list has none. The ones for messages are "Swipe actions" in Themes and Chats. |
 | Hide keyboard on scroll | "Hide keyboard on chat scroll" in Themes and Chats |
-
-## Next
-
-In this order.
-
-| HushTelegram | What it does |
-|---|---|
-| Disable pull to next channel | Scrolling past the end of a channel does not open the next one |
-| Keep videos muted on volume keys | Changing the volume does not turn on the sound of a video |
-| Voice messages in the music player | The controls of the music player for voice messages |
-| Hide gallery camera tile | No camera in the list of pictures to send |
-| Gallery camera on tap | The camera there only starts when you tap it |
-| Hide channel bar buttons | No buttons at the bottom of a channel |
-| Use normal paste | Paste text without its formatting |
-| Never send an uncropped photo | A cropped photo does not contain the rest of the picture |
+| Proxy in the chat list menu | The side menu has it, if at least one proxy was added |
+| Folders by chat type | The chat list can show only private chats, groups, channels, bots or unread chats |
+| Chat preview buttons | Opening the chat is one of the actions of the preview |
+| Swipe back on profiles | Works on the first tab, and from the left edge on the others |
+| Quiet contacts nag | "Never" in the question about contacts |
+| Never send an uncropped photo | It sends a new picture that is made from the cropped part |
+| Keep captions with their photos | Each photo has its own caption |
 
 ## Later
 
-Possible, but each needs code of Telegram X to be found first, or is useful to fewer people. Some of them may turn out
-to be unnecessary for Telegram X.
-
-- Hide contacts on Telegram
-- Hide Contacts tab
-- Text direction
-- Proxy in the chat list menu
-- Folders by chat type
-- Chat preview buttons
-- Swipe back on profiles
-- More app icons
-- Lyrics and song dates
-- Translate with an outside service
-- Quiet contacts nag
-- Faster downloads
-- Keep captions with their photos
-- Test server sign-in
-- Install as a separate app
-
-Hiding the replies of others to hidden people also belongs here. It is not reliable yet, because Telegram X often gets a
-reply before the message it replies to, and only then can the extension know whose message that is.
+Hiding the replies of others to hidden people. It is not reliable yet, because Telegram X often gets a reply before the
+message it replies to, and only then can the extension know whose message that is.
 
 ## Telegram X has nothing like it
 
@@ -134,6 +109,14 @@ Going by its source code.
 | Allow chat blur on slower phones | No chat blur |
 | Black and white launch logo | Another launch screen |
 | HushTelegram icon and name | The brand of HushTelegram |
+| Disable pull to next channel | Scrolling past the end of a channel does nothing |
+| Keep videos muted on volume keys | The volume keys do not turn on the sound of a video |
+| Hide gallery camera tile | The list of pictures has no camera |
+| Gallery camera on tap | The same |
+| Hide contacts on Telegram | No contacts below the chat list |
+| Hide Contacts tab | No such tab |
+| Use normal paste | It does not add formatting to text that you paste |
+| Faster downloads | TDLib downloads the files, and the app cannot change how |
 | Disable analytics | The code for reports is not part of Telegram X |
 
 ## Not planned
@@ -149,3 +132,9 @@ Going by its source code.
 | Use registered Maps API key | Only for people who build the app |
 | Repair Firebase push registration | Only needed if notifications do not arrive |
 | UnifiedPush notifications | The same. It needs a large part of the app to change. |
+| Translate with an outside service | Sends messages to another company. Telegram X can translate with Telegram itself. |
+| Lyrics and song dates | Sends what you listen to to another company |
+| Voice messages in the music player | The bar at the top already has pause, speed and close |
+| Text direction | Useful to very few people |
+| More app icons | The same |
+| Test server sign-in | Only for developers of Telegram apps |

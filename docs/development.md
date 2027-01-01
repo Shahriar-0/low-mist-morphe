@@ -20,7 +20,7 @@ No GitHub token is needed. The Morphe plugin, patcher and library come from the 
 | `.\scripts\dev.ps1 build`     | Builds `patches/build/libs/patches-*.mpp`                                      | `gradlew :patches:buildAndroid`                      |
 | `.\scripts\dev.ps1 test`      | Runs the unit tests of the extension                                           | `gradlew :extensions:extension:testDebugUnitTest`    |
 | `.\scripts\dev.ps1 download`  | Downloads the official APK from the GitHub release, and checks its SHA-256      |                                                      |
-| `.\scripts\dev.ps1 patch`     | Applies all patches to that APK, verifies and signs the result                 | `gradlew :patches:patchApk -Papk=<file>`             |
+| `.\scripts\dev.ps1 patch`     | Applies the default patches to that APK, verifies and signs the result         | `gradlew :patches:patchApk -Papk=<file>`             |
 | `.\scripts\dev.ps1 install`   | Installs the patched APK with adb                                              | `adb install -r <file>`                              |
 | `.\scripts\dev.ps1 log`       | Shows the log of the extension and crashes of the app                          | `adb logcat`                                         |
 
@@ -28,7 +28,7 @@ No GitHub token is needed. The Morphe plugin, patcher and library come from the 
 
 - `-Apk <file>` uses another APK.
 - `-Patches "Ghost mode,Reveal spoilers"` applies only these patches.
-- `-Separately` applies every patch alone, which finds a patch that only works because another one is also applied.
+- `-Separately` applies every patch alone, also the ones that are not selected by default, which finds a patch that only works because another one is also applied.
 
 Android does not install an app over one that is signed with another key. Uninstall the official Telegram X before the
 first `install`. That removes its data, so make sure you can log in again. The key is saved in `.dev/`. Keep it, or you
