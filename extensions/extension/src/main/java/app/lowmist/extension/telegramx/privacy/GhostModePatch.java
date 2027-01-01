@@ -21,13 +21,18 @@ public final class GhostModePatch implements TdlibInterceptor {
         if (function instanceof TdApi.SendChatAction) {
             if (Settings.HIDE_TYPING.get()) request.answer(new TdApi.Ok());
         } else if (function instanceof TdApi.ViewMessages view) {
-            if (Settings.HIDE_READ_RECEIPTS.get() && isReadReceipt(request.clientId, view)) {
+            if (view.source instanceof TdApi.MessageSourceScreenshot) {
+                if (Settings.HIDE_SCREENSHOT_NOTICE.get()) request.answer(new TdApi.Ok());
+            } else if (Settings.HIDE_READ_RECEIPTS.get() && isReadReceipt(request.clientId, view)) {
                 request.answer(new TdApi.Ok());
             }
         } else if (function instanceof TdApi.OpenMessageContent open) {
             if (Settings.HIDE_READ_RECEIPTS.get() && canOpenSecretly(request.clientId, open)) {
                 request.answer(new TdApi.Ok());
             }
+        } else if (function instanceof TdApi.GetLinkPreview) {
+            // The app takes this as a link without a preview.
+            if (Settings.HIDE_LINK_LOOKUPS.get()) request.answer(new TdApi.Error(404, "Not Found"));
         } else if (function instanceof TdApi.SetOption option) {
             if ("online".equals(option.name) && Settings.STAY_OFFLINE.get()) {
                 option.value = new TdApi.OptionValueBoolean(false);

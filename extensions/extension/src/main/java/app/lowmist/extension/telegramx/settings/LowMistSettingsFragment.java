@@ -62,7 +62,9 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
         categories.put("lowmist_category_privacy", new Setting<?>[]{
                 Settings.HIDE_READ_RECEIPTS,
                 Settings.HIDE_TYPING,
-                Settings.STAY_OFFLINE
+                Settings.STAY_OFFLINE,
+                Settings.HIDE_SCREENSHOT_NOTICE,
+                Settings.HIDE_LINK_LOOKUPS
         });
         categories.put("lowmist_category_appearance", new Setting<?>[]{
                 Settings.MONET_THEME,
