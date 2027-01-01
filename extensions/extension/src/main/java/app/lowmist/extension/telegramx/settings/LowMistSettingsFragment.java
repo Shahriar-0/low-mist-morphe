@@ -32,6 +32,10 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
      */
     private static Map<String, Setting<?>[]> getCategories() {
         Map<String, Setting<?>[]> categories = new LinkedHashMap<>();
+        categories.put("lowmist_category_chats", new Setting<?>[]{
+                Settings.HIDE_SPONSORED_MESSAGES,
+                Settings.HIDE_PROXY_SPONSOR
+        });
         return categories;
     }
 
