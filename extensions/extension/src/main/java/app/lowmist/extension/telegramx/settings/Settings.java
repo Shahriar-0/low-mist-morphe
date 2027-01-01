@@ -38,6 +38,9 @@ public final class Settings {
     public static final BooleanSetting MONET_THEME = new BooleanSetting("lowmist_monet_theme", FALSE, true);
     public static final BooleanSetting MONET_BLACK_BACKGROUND = new BooleanSetting("lowmist_monet_black_background", FALSE, true, parent(MONET_THEME));
 
+    // App
+    public static final BooleanSetting DISABLE_UPDATE_CHECKS = new BooleanSetting("lowmist_disable_update_checks", TRUE, true);
+
     // Not shown as a switch.
     public static final StringSetting CUSTOM_NAMES = new StringSetting("lowmist_custom_names", "");
     public static final StringSetting OPENED_PINNED_MESSAGES = new StringSetting("lowmist_opened_pinned_messages", "", false, false);

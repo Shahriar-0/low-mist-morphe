@@ -56,6 +56,9 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
                 Settings.MONET_THEME,
                 Settings.MONET_BLACK_BACKGROUND
         });
+        categories.put("lowmist_category_app", new Setting<?>[]{
+                Settings.DISABLE_UPDATE_CHECKS
+        });
         return categories;
     }
 
