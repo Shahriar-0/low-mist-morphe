@@ -21,10 +21,10 @@ Telegram X  ── request ──>  TdlibHook.send     ──>  TDLib
 
 - change a request, or answer it without sending it to Telegram (`onRequest`),
 - change or remove an update (`onUpdate`),
-- change a result (`onResult`).
+- change a result (`onResult`), or send another request and use the result of that (`getNextRequest`).
 
-`ChatStore` and `MessageStore` always run first, and remember what Telegram really sent. Use `StoredMessage.isRestricted`
-instead of `canBeSaved`, for example, because another interceptor may have changed that.
+`ChatStore`, `UserStore` and `MessageStore` always run first, and remember what Telegram really sent. Use
+`StoredMessage.isRestricted` instead of `canBeSaved`, for example, because another interceptor may have changed that.
 
 `TdlibHook.request` sends a request of the extension itself, and `injectUpdate` gives the app an update that TDLib never
 sent. This is how a custom name appears everywhere without a restart.
@@ -34,10 +34,31 @@ sent. This is how a custom name appears everywhere without a restart.
 | Remove Telegram X sponsored messages | Answers the requests for ads with an empty result, and removes the channel of a proxy       |
 | Hide birthday suggestion             | Removes `SuggestedActionSetBirthdate` from `UpdateSuggestedActions`                         |
 | Unlock restricted content            | Changes `hasProtectedContent`, `canBeSaved` and `MessageProperties`, and replaces forwarding |
-| Custom channel names                 | Changes the title of chats. The menu item needs fingerprints.                               |
+| Custom channel names                 | Changes the title of chats. The menu item uses the menu hook.                              |
 | Keep deleted messages                | Replaces `UpdateDeleteMessages` with an edit that adds a mark                               |
 | Reveal spoilers                      | Removes the spoiler formatting of received messages                                         |
-| Ghost mode                           | Answers `ViewMessages`, `OpenMessageContent` and `SendChatAction`, and changes `online`     |
+| Ghost mode                           | Answers `ViewMessages`, `OpenMessageContent`, `SendChatAction` and `GetLinkPreview`, and changes `online` |
+| Hide people and messages             | Removes messages, notifications and chats from updates and results. See below.              |
+| Ignore mentions in muted chats       | Removes the mentions from `UpdateNotificationGroup`                                         |
+
+### Hidden people and messages
+
+`MessageFilter` decides what is hidden. It only looks at messages in groups and channels, and never at your own.
+`HideMessagesPatch` applies it, which is more than removing messages from a list:
+
+- The app asks for more messages from the last one it has, and takes an empty answer as the end of the chat. So if a
+  whole page is hidden, the next page is requested before the app gets anything. `HistoryPage` finds where to go on.
+- The chat list shows the newest message that is not hidden. If none is known, it is searched on the device, and until
+  then the chat shows "Hidden message".
+- A message is marked as read when it is on the screen, which a hidden one never is. So hidden messages are marked as
+  read if the chat is open and everything before them is read. Until you open the chat, they count as unread. With
+  "Hide read receipts" they stay unread, except in channels.
+- The private chat with a hidden person is removed from the chat list, and from the unread badges. Searching for the
+  person still finds it, and nothing is hidden inside.
+- A bot that you stopped is blocked for Telegram, but is not hidden.
+
+What is not hidden: members and reactions, replies that quote a hidden person, calls, and topics that count hidden
+messages as unread.
 
 ### Restricted content
 
@@ -50,6 +71,10 @@ Only groups and channels are changed. Private chats, secret chats, disappearing 
 A channel owner sees "Restrict saving content" as turned off in the app, because the app gets the changed flag.
 
 ## Patches with fingerprints
+
+**The menu hook.** `menuHookPatch` adds items to the menu at the top right of a chat and of a profile. A patch calls
+`addMenuItem` with a class that implements `MenuItem`. The app has the ids and titles of a menu in two arrays, and the
+patch changes both before the menu is opened.
 
 **Hide pinned messages.** The app saves for each chat which pinned message was closed last, with a key that has
 `dismiss_pinned_` in it. The patch replaces reading this value, so each chat starts as if it was closed. "Pinned
@@ -70,4 +95,5 @@ Colors with a meaning, such as errors and avatars, are not in the list. Themes t
 app.
 
 **Settings.** "Low Mist" is a row in the settings of the app that opens an activity of the extension. It only shows the
-settings of patches that were applied.
+settings of patches that were applied. Export and import save everything except `BLOCKED_PEOPLE` and
+`OPENED_PINNED_MESSAGES`, which only make sense on one device.

@@ -141,3 +141,4 @@ tgx/
 .kotlin/
 
 *.ps1
+!scripts/dev.ps1

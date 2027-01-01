@@ -42,7 +42,8 @@ Click here to add these patches to Morphe: https://morphe.software/add-source?gi
 
 <!-- PATCHES_END -->
 
-Open **Low Mist** in the settings of Telegram X to turn features on and off.
+Open **Low Mist** in the settings of Telegram X to turn features on and off. The [roadmap](docs/roadmap.md) has what is
+planned next.
 
 ### 🛠️ Building locally
 
