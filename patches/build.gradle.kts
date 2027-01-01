@@ -34,6 +34,9 @@ dependencies {
     compileOnly(libs.gson)
     patchListGeneratorClasspath(libs.gson)
 
+    // Used by the patchApk task.
+    testImplementation(libs.kotlinx.coroutines)
+
     // Android API level 26 is the minimum API the patches are compiled for (see buildAndroid).
     signature(libs.android.api.signature) { artifact { type = "signature" } }
 }
@@ -56,6 +59,40 @@ tasks {
         mainClass.set("util.PatchListGeneratorKt")
         argumentProviders.add(CommandLineArgumentProvider {
             listOf(patchesFile.get().asFile.absolutePath)
+        })
+    }
+
+    // Applies the patches to a real APK, checks the result and signs it, so it can be installed.
+    // See docs/development.md for the properties.
+    register<JavaExec>("patchApk") {
+        description = "Applies the patches to the APK given with -Papk=<file> and verifies the result."
+        group = "verification"
+
+        classpath = sourceSets["test"].runtimeClasspath
+        mainClass.set("util.PatchApkKt")
+        maxHeapSize = "4g"
+
+        val apk = providers.gradleProperty("apk")
+        val patches = providers.gradleProperty("patches").orElse("")
+        val separately = providers.gradleProperty("separately").orElse("false")
+        val output = layout.buildDirectory.dir("patched")
+        // Keep the key outside the build directory. Android installs an update only if it is signed with the same key,
+        // and after a clean build the app would have to be uninstalled, with all its data.
+        val keyStore = rootProject.layout.projectDirectory.file(".dev/debug.keystore")
+
+        inputs.file(patchesFile)
+        // The APK and the Android SDK are not inputs, always run.
+        outputs.upToDateWhen { false }
+
+        argumentProviders.add(CommandLineArgumentProvider {
+            listOf(
+                patchesFile.get().asFile.absolutePath,
+                requireNotNull(apk.orNull) { "Give the APK to patch with -Papk=<file>" },
+                output.get().asFile.absolutePath,
+                keyStore.asFile.absolutePath,
+                patches.get(),
+                separately.get()
+            )
         })
     }
 

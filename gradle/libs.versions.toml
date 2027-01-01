@@ -8,6 +8,7 @@ gson = "2.15.0"
 animalsniffer = "2.0.1"
 gummy-bears = "0.16.0"
 junit = "4.13.2"
+kotlinx-coroutines = "1.10.2"
 
 [libraries]
 annotation = { module = "androidx.annotation:annotation", version.ref = "annotation" }
@@ -21,8 +22,9 @@ morphe-patcher = { module = "io.github.morpheapp:morphe-patcher", version.ref = 
 morphe-patches-library = { module = "io.github.morpheapp:morphe-patches-library", version.ref = "morphe-patches-library" }
 morphe-extensions-library = { module = "io.github.morpheapp:morphe-extensions-library", version.ref = "morphe-patches-library" }
 
-# Only used by tests.
+# Only used by tests and the patchApk task.
 junit = { module = "junit:junit", version.ref = "junit" }
+kotlinx-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 
 [plugins]
 animalsniffer = { id = "ru.vyarus.animalsniffer", version.ref = "animalsniffer" }
