@@ -39,7 +39,8 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
                 Settings.HIDE_PINNED_MESSAGES,
                 Settings.HIDE_BIRTHDAY_SUGGESTION,
                 Settings.HIDE_SPONSORED_MESSAGES,
-                Settings.HIDE_PROXY_SPONSOR
+                Settings.HIDE_PROXY_SPONSOR,
+                Settings.KEEP_DELETED_MESSAGES
         });
         categories.put("lowmist_category_saving", new Setting<?>[]{
                 Settings.UNLOCK_RESTRICTED_CONTENT,

@@ -22,6 +22,7 @@ public final class Settings {
     public static final BooleanSetting HIDE_PROXY_SPONSOR = new BooleanSetting("lowmist_hide_proxy_sponsor", TRUE, true);
     public static final BooleanSetting HIDE_BIRTHDAY_SUGGESTION = new BooleanSetting("lowmist_hide_birthday_suggestion", TRUE, true);
     public static final BooleanSetting HIDE_PINNED_MESSAGES = new BooleanSetting("lowmist_hide_pinned_messages", FALSE);
+    public static final BooleanSetting KEEP_DELETED_MESSAGES = new BooleanSetting("lowmist_keep_deleted_messages", FALSE);
 
     // Saving
     public static final BooleanSetting UNLOCK_RESTRICTED_CONTENT = new BooleanSetting("lowmist_unlock_restricted_content", TRUE, true);
