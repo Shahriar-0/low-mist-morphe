@@ -1,6 +1,9 @@
 package app.lowmist.extension.telegramx.settings;
 
+import static java.lang.Boolean.FALSE;
 import static java.lang.Boolean.TRUE;
+
+import static app.morphe.extension.shared.settings.Setting.parent;
 
 import app.morphe.extension.shared.settings.BooleanSetting;
 
@@ -16,6 +19,10 @@ public final class Settings {
     // Chats
     public static final BooleanSetting HIDE_SPONSORED_MESSAGES = new BooleanSetting("lowmist_hide_sponsored_messages", TRUE);
     public static final BooleanSetting HIDE_PROXY_SPONSOR = new BooleanSetting("lowmist_hide_proxy_sponsor", TRUE, true);
+
+    // Appearance
+    public static final BooleanSetting MONET_THEME = new BooleanSetting("lowmist_monet_theme", FALSE, true);
+    public static final BooleanSetting MONET_BLACK_BACKGROUND = new BooleanSetting("lowmist_monet_black_background", FALSE, true, parent(MONET_THEME));
 
     private Settings() {
     }

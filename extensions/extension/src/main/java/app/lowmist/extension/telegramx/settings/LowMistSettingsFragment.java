@@ -36,6 +36,10 @@ public final class LowMistSettingsFragment extends PreferenceFragment {
                 Settings.HIDE_SPONSORED_MESSAGES,
                 Settings.HIDE_PROXY_SPONSOR
         });
+        categories.put("lowmist_category_appearance", new Setting<?>[]{
+                Settings.MONET_THEME,
+                Settings.MONET_BLACK_BACKGROUND
+        });
         return categories;
     }
 
