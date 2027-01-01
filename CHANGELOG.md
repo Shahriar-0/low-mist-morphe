@@ -1,3 +1,17 @@
+## [1.2.0-dev.3](https://github.com/Shahriar-0/low-mist-morphe/compare/v1.2.0-dev.2...v1.2.0-dev.3) (2027-01-01)
+
+### ✨ New Features
+
+* Add "Hide this person" to the menu of a message ([e5b0025](https://github.com/Shahriar-0/low-mist-morphe/commit/e5b002518884098fc7c9eb02e265f2b31cd08b43))
+* Add "Repeat" to the menu of a message ([c7da26e](https://github.com/Shahriar-0/low-mist-morphe/commit/c7da26ebfff12c58e53f3539e2ec81d232c70b91))
+* Add a patch to install Telegram X as a separate app ([25cd280](https://github.com/Shahriar-0/low-mist-morphe/commit/25cd280e9c96a8d59b503c0ca40f6dc193fc37e8))
+* Add an option to hide reaction effects ([160ae74](https://github.com/Shahriar-0/low-mist-morphe/commit/160ae744bfe1f3b9cb5f0e443443846aed64443a))
+* Add an option to hide the "Send as" button ([a7ef94b](https://github.com/Shahriar-0/low-mist-morphe/commit/a7ef94bbd1315ef98c62ac8a009140c8c6b238e0))
+* Add an option to hide the button at the bottom of channels ([2aadf38](https://github.com/Shahriar-0/low-mist-morphe/commit/2aadf38834d178483e4e2a7a9c34ad17d0f803f6))
+* Add an option to hide the folder counters ([2967a3c](https://github.com/Shahriar-0/low-mist-morphe/commit/2967a3c7d2b04709309ac6af6ae3dc90ff8cbdd5))
+* Add an option to play voice messages one at a time ([d166ec8](https://github.com/Shahriar-0/low-mist-morphe/commit/d166ec84173faa0e20cc11c89ece03a137713ed5))
+* Add options for the size of stickers and the time on them ([8eea9fb](https://github.com/Shahriar-0/low-mist-morphe/commit/8eea9fb791bf002ec62fc9243818f9453d1d96a8))
+
 ## [1.2.0-dev.2](https://github.com/Shahriar-0/low-mist-morphe/compare/v1.2.0-dev.1...v1.2.0-dev.2) (2027-01-01)
 
 ### ✨ New Features

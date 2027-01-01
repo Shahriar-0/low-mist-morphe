@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.2.0-dev.2",
+  "version": "1.2.0-dev.3",
   "patches": [
     {
       "name": "Ask before sending",
@@ -183,6 +183,42 @@
       "options": []
     },
     {
+      "name": "Hide \"Send as\" button",
+      "description": "Adds an option to hide the button next to the text field that changes who you write as.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thunderdog.challegram",
+          "name": "Telegram X",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3F73A8",
+          "signatures": [
+            "eb801a303294ba02a84d030ebb1216c438ac985ad4b89208e32d7a7190dcdd33"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.29.3.1840-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide archive",
       "description": "Adds an option to remove the archive from the chat list, so it is not opened by accident.",
       "default": true,
@@ -221,6 +257,78 @@
     {
       "name": "Hide birthday suggestion",
       "description": "Stops Telegram X from asking for a birthday.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thunderdog.challegram",
+          "name": "Telegram X",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3F73A8",
+          "signatures": [
+            "eb801a303294ba02a84d030ebb1216c438ac985ad4b89208e32d7a7190dcdd33"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.29.3.1840-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide channel button",
+      "description": "Adds an option to hide the mute or discuss button at the bottom of channels.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thunderdog.challegram",
+          "name": "Telegram X",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3F73A8",
+          "signatures": [
+            "eb801a303294ba02a84d030ebb1216c438ac985ad4b89208e32d7a7190dcdd33"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.29.3.1840-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide folder counters",
+      "description": "Adds an option to hide the number of unread chats on the tabs of the chat list.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -363,6 +471,42 @@
       "options": []
     },
     {
+      "name": "Hide reaction effects",
+      "description": "Adds an option to hide the effect around a new reaction.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thunderdog.challegram",
+          "name": "Telegram X",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3F73A8",
+          "signatures": [
+            "eb801a303294ba02a84d030ebb1216c438ac985ad4b89208e32d7a7190dcdd33"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.29.3.1840-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide similar channels and bots",
       "description": "Adds an option to hide the similar channels and bots in profiles.",
       "default": true,
@@ -433,6 +577,61 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Install as a separate app",
+      "description": "Gives Telegram X another package name, so it can be installed next to the official one. It has its own login and data. Notifications may not arrive while it is closed. Do not use this together with \"Clone app\".",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thunderdog.challegram",
+          "name": "Telegram X",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3F73A8",
+          "signatures": [
+            "eb801a303294ba02a84d030ebb1216c438ac985ad4b89208e32d7a7190dcdd33"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.29.3.1840-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "packageName",
+          "title": "Package name",
+          "description": "Must be different for each copy. With another name it is a new app, without the data of the old one.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "org.thunderdog.challegram.lowmist",
+          "values": null
+        },
+        {
+          "key": "appName",
+          "title": "App name",
+          "description": "The name on the home screen.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "Telegram X 2",
+          "values": null
+        }
+      ]
     },
     {
       "name": "Keep deleted messages",
@@ -579,6 +778,42 @@
       "options": []
     },
     {
+      "name": "Play voice messages one at a time",
+      "description": "Adds an option to stop after a voice message or video message, instead of playing the next one.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thunderdog.challegram",
+          "name": "Telegram X",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3F73A8",
+          "signatures": [
+            "eb801a303294ba02a84d030ebb1216c438ac985ad4b89208e32d7a7190dcdd33"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.29.3.1840-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Reliable file saving",
       "description": "Fixes saving music and other files, which sometimes does nothing and shows no error.",
       "default": true,
@@ -687,8 +922,80 @@
       "options": []
     },
     {
+      "name": "Repeat message",
+      "description": "Adds \"Repeat\" to the menu of a message, which sends the same message again.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thunderdog.challegram",
+          "name": "Telegram X",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3F73A8",
+          "signatures": [
+            "eb801a303294ba02a84d030ebb1216c438ac985ad4b89208e32d7a7190dcdd33"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.29.3.1840-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Reveal spoilers",
       "description": "Adds an option to always show text and media that is hidden as a spoiler.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thunderdog.challegram",
+          "name": "Telegram X",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3F73A8",
+          "signatures": [
+            "eb801a303294ba02a84d030ebb1216c438ac985ad4b89208e32d7a7190dcdd33"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.29.3.1840-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "0.29.3.1840-arm",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Sticker size and time",
+      "description": "Adds options to change the size of stickers in chats, and to hide the time on them.",
       "default": true,
       "category": null,
       "compatiblePackages": [
