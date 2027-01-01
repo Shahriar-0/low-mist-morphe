@@ -1,6 +1,5 @@
 package app.lowmist.extension.telegramx.names;
 
-
 import androidx.annotation.Nullable;
 
 import org.drinkless.tdlib.TdApi;
