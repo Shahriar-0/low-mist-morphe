@@ -68,6 +68,59 @@ public class TdlibHookTest {
         assertSame(answer, events[0]);
     }
 
+    private HeldRequest sendAndHold(TdApi.Function<?> function) throws Exception {
+        HeldRequest[] held = new HeldRequest[1];
+        intercept(new TdlibInterceptor() {
+            @Override
+            public void onRequest(TdlibRequest request) {
+                request.hold(heldRequest -> held[0] = heldRequest);
+            }
+        });
+        TdlibHook.send(CLIENT, 7, function);
+        return held[0];
+    }
+
+    @Test
+    public void heldRequestIsSentOnceAndOnlyWhenDecided() throws Exception {
+        TdApi.Function<?> function = new TdApi.GetMessages();
+        HeldRequest held = sendAndHold(function);
+        assertTrue(Client.sent.isEmpty());
+
+        held.send();
+        held.send();
+        held.answer(new TdApi.Ok());
+        assertEquals(1, Client.sent.size());
+        assertSame(function, Client.sent.get(0));
+        assertEquals(1, receive());
+        assertEquals(7, eventIds[0]);
+    }
+
+    @Test
+    public void heldRequestCanBeAnswered() throws Exception {
+        HeldRequest held = sendAndHold(new TdApi.GetMessages());
+        TdApi.Error error = new TdApi.Error(406, "");
+        held.answer(error);
+
+        assertTrue(Client.sent.get(0) instanceof TdApi.SetAlarm);
+        assertEquals(1, receive());
+        assertEquals(7, eventIds[0]);
+        assertSame(error, events[0]);
+    }
+
+    @Test
+    public void requestIsSentIfTheDecisionFails() throws Exception {
+        intercept(new TdlibInterceptor() {
+            @Override
+            public void onRequest(TdlibRequest request) {
+                request.hold(held -> {
+                    throw new IllegalStateException();
+                });
+            }
+        });
+        TdlibHook.send(CLIENT, 8, new TdApi.GetMessages());
+        assertTrue(Client.sent.get(0) instanceof TdApi.GetMessages);
+    }
+
     @Test
     public void removedUpdateIsIgnoredByTheApp() throws Exception {
         intercept(new TdlibInterceptor() {

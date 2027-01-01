@@ -111,27 +111,54 @@ public final class TdlibHook {
      * Injection point. Called instead of {@link Client#nativeClientSend}.
      */
     public static void send(int clientId, long eventId, TdApi.Function<?> function) {
-        TdlibRequest request = new TdlibRequest(clientId, function);
+        process(new TdlibRequest(clientId, eventId, function), 0);
+    }
 
-        for (TdlibInterceptor interceptor : interceptors) {
+    /**
+     * Shows the request to the interceptors, starting with the one at the index, and then sends it.
+     */
+    static void process(TdlibRequest request, int firstInterceptor) {
+        for (int i = firstInterceptor; i < interceptors.length; i++) {
+            TdlibInterceptor interceptor = interceptors[i];
             try {
                 interceptor.onRequest(request);
+
+                TdlibRequest.Decision decision = request.takeDecision();
+                if (decision != null) {
+                    hold(new HeldRequest(request, i + 1), decision);
+                    return;
+                }
             } catch (Exception ex) {
                 Logger.printException(() -> "onRequest failure: " + interceptor.getClass().getSimpleName(), ex);
             }
 
             TdApi.Object answer = request.getAnswer();
             if (answer != null) {
-                // Results can only be given to the app by the TDLib thread. Send something that does nothing with
-                // the same id, and replace the result of that.
-                pendingAnswers.put(eventId, answer);
-                wakeUp(clientId, eventId);
+                answer(request, answer);
                 return;
             }
         }
 
-        pendingRequests.put(eventId, new PendingRequest(function, 1));
-        Client.nativeClientSend(clientId, eventId, function);
+        pendingRequests.put(request.eventId, new PendingRequest(request.function, 1));
+        Client.nativeClientSend(request.clientId, request.eventId, request.function);
+    }
+
+    private static void hold(HeldRequest held, TdlibRequest.Decision decision) {
+        try {
+            decision.decide(held);
+        } catch (Exception ex) {
+            Logger.printException(() -> "hold failure", ex);
+            held.send();
+        }
+    }
+
+    /**
+     * Results can only be given to the app by the TDLib thread. This sends something that does nothing with the same
+     * id, and the result of that is replaced.
+     */
+    static void answer(TdlibRequest request, TdApi.Object result) {
+        pendingAnswers.put(request.eventId, result);
+        wakeUp(request.clientId, request.eventId);
     }
 
     /**
