@@ -58,9 +58,9 @@ internal val menuHookPatch = patch {
                 0,
                 """
                     move-object/from16 t0, p0
-                    iget-object t0, t0, $dataField
-                    move/from16 t1, p1
-                    invoke-static { t1, t0 }, $MENU_EXTENSION_CLASS->onPressed(I$dataClass)Z
+                    iget-object t1, t0, $dataField
+                    move/from16 t2, p1
+                    invoke-static { t2, t0, t1 }, $MENU_EXTENSION_CLASS->onPressed(ILjava/lang/Object;$dataClass)Z
                     move-result t0
                     if-eqz t0, :original
                     return-void

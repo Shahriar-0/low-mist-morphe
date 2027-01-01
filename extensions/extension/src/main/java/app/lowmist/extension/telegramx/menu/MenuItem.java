@@ -23,5 +23,8 @@ public interface MenuItem {
     @Nullable
     String getTitle(long chatId);
 
-    void onPressed(Activity activity, long chatId);
+    /**
+     * @param screen The object of the app for the open chat or profile.
+     */
+    void onPressed(Activity activity, Object screen, long chatId);
 }

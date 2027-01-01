@@ -23,7 +23,7 @@ public final class CustomNameMenuItem implements MenuItem {
     }
 
     @Override
-    public void onPressed(Activity activity, long chatId) {
+    public void onPressed(Activity activity, Object screen, long chatId) {
         CustomNameDialog.show(activity, chatId, null);
     }
 }

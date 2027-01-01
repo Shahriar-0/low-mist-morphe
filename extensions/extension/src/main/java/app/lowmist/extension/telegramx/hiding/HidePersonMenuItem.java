@@ -28,7 +28,7 @@ public final class HidePersonMenuItem implements MenuItem {
     }
 
     @Override
-    public void onPressed(Activity activity, long chatId) {
+    public void onPressed(Activity activity, Object screen, long chatId) {
         boolean isHidden = !HiddenPeople.list.contains(chatId);
         HiddenPeople.setHidden(chatId, isHidden);
         Utils.showToastLong(ResourceUtils.getString(

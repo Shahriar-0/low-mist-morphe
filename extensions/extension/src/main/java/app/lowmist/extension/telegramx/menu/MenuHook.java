@@ -68,8 +68,8 @@ public final class MenuHook {
      *
      * @return If it's an item that was added above.
      */
-    public static boolean onPressed(int id, @Nullable TdApi.Chat chat) {
-        return onPressed(id, getId(chat));
+    public static boolean onPressed(int id, Object screen, @Nullable TdApi.Chat chat) {
+        return onPressed(id, screen, getId(chat));
     }
 
     /**
@@ -77,8 +77,8 @@ public final class MenuHook {
      *
      * @return If it's an item that was added above.
      */
-    public static boolean onPressed(int id, @Nullable TdApi.User user) {
-        return onPressed(id, getId(user));
+    public static boolean onPressed(int id, Object screen, @Nullable TdApi.User user) {
+        return onPressed(id, screen, getId(user));
     }
 
     private static int[] addIds(int[] ids, long chatId) {
@@ -100,13 +100,13 @@ public final class MenuHook {
         return titles;
     }
 
-    private static boolean onPressed(int id, long chatId) {
+    private static boolean onPressed(int id, Object screen, long chatId) {
         try {
             for (MenuItem item : items) {
                 if (id != ResourceUtils.getIdIdentifier(item.getIdName())) continue;
 
                 Activity activity = Utils.getActivity();
-                if (activity != null && chatId != 0) item.onPressed(activity, chatId);
+                if (activity != null && chatId != 0) item.onPressed(activity, screen, chatId);
                 return true;
             }
         } catch (Exception ex) {
