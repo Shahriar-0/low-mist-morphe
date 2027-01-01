@@ -133,3 +133,5 @@ tgx/
 *.jks
 # Kotlin build state
 .kotlin/
+
+*.ps1
